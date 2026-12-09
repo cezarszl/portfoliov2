@@ -1,4 +1,5 @@
 import { TypeAnimation } from "react-type-animation";
+import { useReducedMotion } from "../lib/use-reduced-motion";
 
 type TextEffectProps = {
   textEffect1: string;
@@ -11,6 +12,10 @@ const TextEffect: React.FC<TextEffectProps> = ({
   textEffect2,
   textEffect3,
 }) => {
+  const reducedMotion = useReducedMotion();
+  if (reducedMotion) {
+    return <span className="text-[2rem] md:text-[3rem] text-yellow-400 font-bold uppercase">{textEffect2}</span>;
+  }
   return (
     <TypeAnimation
       sequence={[

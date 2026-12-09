@@ -40,21 +40,34 @@
         "content3": "Danke, dass Sie mein Portfolio in Betracht ziehen.",
         "fullname": "Vollständiger Name",
         "email": "E-Mail-Adresse",
-        "message": "Nachricht"
+        "message": "Nachricht",
+        "submit": "Absenden"
     },
       "navbar": {
         "Home": "Startseite",
         "Projects": "Projekte",
         "Skills": "Fähigkeiten",            
         "About": "Über mich",            
-        "Contact": "Kontakt"
+        "Contact": "Kontakt",
+        "menu": "Hauptnavigation",
+        "openMenu": "Menü öffnen",
+        "closeMenu": "Menü schließen"
     },
     "projectcard": {
         "techstack": "Technologie-Stack",
         "viewdetails": "Details ansehen",
         "casestudy": "Fallstudie",
         "github": "GitHub",
-        "demo": "Demo"
+        "demo": "Demo",
+        "showDetails": "Details für {{title}} anzeigen",
+        "showImage": "Bild für {{title}} anzeigen"
+    },
+    "language": {
+        "english": "Zu Englisch wechseln",
+        "german": "Zu Deutsch wechseln"
+    },
+    "footer": {
+        "legalNotice": "Impressum"
     },
     "casestudy": {
         "title": "MovieScope Fallstudie",

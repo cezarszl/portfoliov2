@@ -1,6 +1,7 @@
 "use client";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperInstance } from "swiper";
 import "swiper/css";
 import { SkillData1, SkillData2 } from "../lib/constants";
 import Image from "next/image";
@@ -8,13 +9,27 @@ import { Autoplay } from "swiper/modules";
 import { useNavbarContext } from "../lib/navbarcontext";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
+import { useReducedMotion } from "../lib/use-reduced-motion";
+import { stripLocale } from "../lib/locale-path";
 
 const Skills = () => {
   const { isOpened } = useNavbarContext();
   const { t } = useTranslation();
+  const reducedMotion = useReducedMotion();
+  const firstSwiper = useRef<SwiperInstance | null>(null);
+  const secondSwiper = useRef<SwiperInstance | null>(null);
+
+  useEffect(() => {
+    for (const swiper of [firstSwiper.current, secondSwiper.current]) {
+      if (!swiper) continue;
+      swiper.params.speed = reducedMotion ? 0 : 5000;
+      if (reducedMotion) swiper.autoplay.stop();
+      else swiper.autoplay.start();
+    }
+  }, [reducedMotion]);
 
   const path = usePathname();
-  const isSkillsPage = path === "/skills" || path === "/de/skills";
+  const isSkillsPage = stripLocale(path) === "/skills";
 
   const content = (
     <>
@@ -27,13 +42,17 @@ const Skills = () => {
         </p>
       </div>
       <Swiper
+        onSwiper={(swiper) => {
+          firstSwiper.current = swiper;
+          if (reducedMotion) swiper.autoplay.stop();
+        }}
         slidesPerView={5}
         loop={true}
-        autoplay={{
+        autoplay={reducedMotion ? false : {
           delay: 0,
           disableOnInteraction: false,
         }}
-        speed={5000}
+        speed={reducedMotion ? 0 : 5000}
         modules={[Autoplay]}
         className="w-full mt-20"
       >
@@ -56,14 +75,18 @@ const Skills = () => {
         ))}
       </Swiper>
       <Swiper
+        onSwiper={(swiper) => {
+          secondSwiper.current = swiper;
+          if (reducedMotion) swiper.autoplay.stop();
+        }}
         slidesPerView={5}
         loop={true}
-        autoplay={{
+        autoplay={reducedMotion ? false : {
           delay: 0,
           disableOnInteraction: false,
           reverseDirection: true,
         }}
-        speed={5000}
+        speed={reducedMotion ? 0 : 5000}
         modules={[Autoplay]}
         className="w-full"
       >

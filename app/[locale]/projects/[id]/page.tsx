@@ -5,6 +5,7 @@ import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
 import { useNavbarContext } from "../../lib/navbarcontext";
 import { useTranslation } from "react-i18next";
+import { validExternalLink } from "../../lib/external-link";
 
 export default function Page({ params }: { params: { id: string } }) {
   const { isOpened } = useNavbarContext();
@@ -59,7 +60,7 @@ export default function Page({ params }: { params: { id: string } }) {
             />
           </Zoom>
         </div>
-        {project.demoLink && (
+        {validExternalLink(project.demoLink) && (
           <div className="my-10">
             <h3 className="text-1xl md:text-2xl lg:text-3xl font-bold mb-4">
               {t("projects.details.demo")}

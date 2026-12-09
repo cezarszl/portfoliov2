@@ -6,13 +6,14 @@ import React from "react";
 import { useNavbarContext } from "../lib/navbarcontext";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
+import { stripLocale } from "../lib/locale-path";
 
 const Projects = () => {
   const { isOpened } = useNavbarContext();
   const { t, i18n } = useTranslation();
   const currentLanguage = i18n.language;
   const path = usePathname();
-  const isSkillsPage = path === "/projects" || path === "/de/projects";
+  const isProjectsPage = stripLocale(path) === "/projects";
 
   const content = (
     <>
@@ -24,10 +25,10 @@ const Projects = () => {
           {t("projects.subtitle")}
         </p>
       </div>
-      <div className="grid md:grid-cols-2 grid-cols-1 md:gap-24 justify-items-center scale-8 md:scale-100">
-        {ProjectsData.map((project, index) => (
+      <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-24 justify-items-center">
+        {ProjectsData.map((project) => (
           <ProjectCard
-            key={index}
+            key={project.id}
             id={project.id}
             title={project.title}
             description={
@@ -46,7 +47,7 @@ const Projects = () => {
   );
   return (
     <>
-      {isSkillsPage ? (
+      {isProjectsPage ? (
         <main
           className={`flex lg:w-[900px] min-h-min text-center justify-center flex-col mx-10 md:mx-auto my-32 ${
             isOpened ? "mt-48" : ""

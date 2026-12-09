@@ -98,7 +98,7 @@ const ContactForm = () => {
             type="submit"
             className="self-center px-8 py-3 text-lg rounded border-2"
           >
-            Submit
+            {t("contact.submit")}
           </button>
         </form>
       </div>

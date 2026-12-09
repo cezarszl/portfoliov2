@@ -39,21 +39,34 @@
         "content3": "Thank you for considering my portfolio.",
         "fullname": "Full name",
         "email": "Email",
-        "message": "Message"
+        "message": "Message",
+        "submit": "Submit"
     },
     "navbar": {
         "Home": "Home",
         "Projects": "Projects",
         "Skills": "Skills",
         "About": "About",
-        "Contact": "Contact"
+        "Contact": "Contact",
+        "menu": "Primary navigation",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu"
     },
     "projectcard": {
         "techstack": "Tech Stack",
         "viewdetails": "View Details",
         "casestudy": "Case Study",
         "github": "GitHub",
-        "demo": "Demo"
+        "demo": "Demo",
+        "showDetails": "Show details for {{title}}",
+        "showImage": "Show image for {{title}}"
+    },
+    "language": {
+        "english": "Switch to English",
+        "german": "Switch to German"
+    },
+    "footer": {
+        "legalNotice": "Legal notice"
     },
     "casestudy": {
         "title": "MovieScope Case Study",
