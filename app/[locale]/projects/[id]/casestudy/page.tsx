@@ -22,7 +22,7 @@ export default function Casestudy() {
       </div>
       <div className="grid grid-cols-1">
         <Image
-          src="/projects/casestudy/moviescope_logo.png"
+          src="/projects/casestudy/moviescope_logo.webp"
           alt="logo"
           width={1500}
           height={843}
@@ -45,7 +45,7 @@ export default function Casestudy() {
           <figure className="items-center col-span-2 mb-16">
             <Zoom>
               <Image
-                src="/projects/casestudy/moviescope1.png"
+                src="/projects/casestudy/moviescope1.webp"
                 alt="moviescope1"
                 width={1500}
                 height={843}
@@ -65,7 +65,7 @@ export default function Casestudy() {
           <figure className="items-center col-span-2 mb-16">
             <Zoom>
               <Image
-                src="/projects/casestudy/moviescope2.png"
+                src="/projects/casestudy/moviescope2.webp"
                 alt="moviescope2"
                 width={1500}
                 height={843}
@@ -91,7 +91,7 @@ export default function Casestudy() {
           <figure className="items-center col-span-2 mb-16">
             <Zoom>
               <Image
-                src="/projects/casestudy/moviescope3.png"
+                src="/projects/casestudy/moviescope3.webp"
                 alt="moviescope3"
                 width={1500}
                 height={843}

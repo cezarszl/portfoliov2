@@ -25,7 +25,7 @@ const About = () => {
       <div className="md:flex md:gap-16">
         <div className="w-[418px] h-[418px] block mx-auto md:hidden md:w-6/12">
           <Image
-            src="/images/about.png"
+            src="/images/about.webp"
             width={418}
             height={418}
             alt="Cezary's personal headshot"
