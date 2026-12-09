@@ -21,11 +21,12 @@ export function generateStaticParams() {
 
 export default async function Layout({
   children,
-  params: { locale },
+  params,
 }: Readonly<{
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }>) {
+  const { locale } = await params;
   if (!i18nConfig.locales.includes(locale)) notFound();
   const { resources } = await initTranslations(locale, i18nNamespaces);
 

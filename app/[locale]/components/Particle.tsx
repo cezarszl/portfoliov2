@@ -1,10 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import {
-  type Container,
   type ISourceOptions,
-  MoveDirection,
-  OutMode,
 } from "@tsparticles/engine";
 // import { loadAll } from "@tsparticles/all"; // if you are going to use `loadAll`, install the "@tsparticles/all" package too.
 // import { loadFull } from "tsparticles"; // if you are going to use `loadFull`, install the "tsparticles" package too.
@@ -31,10 +28,6 @@ const Particle = () => {
       setInit(true);
     });
   }, [reducedMotion]);
-
-  const particlesLoaded = async (container?: Container): Promise<void> => {
-    // console.log(container);
-  };
 
   const options: ISourceOptions = useMemo(
     () => ({
@@ -111,7 +104,6 @@ const Particle = () => {
     return (
       <Particles
         id="tsparticles"
-        particlesLoaded={particlesLoaded}
         options={options}
       />
     );

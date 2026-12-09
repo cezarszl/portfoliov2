@@ -1,4 +1,5 @@
 "use client";
+import { use } from "react";
 import Image from "next/image";
 import { ProjectsData } from "../../lib/projects-data";
 import Zoom from "react-medium-image-zoom";
@@ -7,9 +8,10 @@ import { useNavbarContext } from "../../lib/navbarcontext";
 import { useTranslation } from "react-i18next";
 import { validExternalLink } from "../../lib/external-link";
 
-export default function Page({ params }: { params: { id: string } }) {
+export default function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
   const { isOpened } = useNavbarContext();
-  const projectId = parseInt(params.id, 10);
+  const projectId = parseInt(id, 10);
   const project = ProjectsData.find((project) => project.id === projectId);
   const { t, i18n } = useTranslation();
   const currentLanguage = i18n.language;

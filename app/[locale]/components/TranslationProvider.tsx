@@ -26,7 +26,7 @@ export default function TranslationProvider({
       supportedLngs: i18nConfig.locales,
       defaultNS: namespaces[0],
       ns: namespaces,
-      initImmediate: false,
+      initAsync: false,
     });
     return instance;
   });

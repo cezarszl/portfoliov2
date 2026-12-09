@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 import { ProjectsData } from "../../lib/projects-data";
 
-export default function ProjectLayout({
+export default async function ProjectLayout({
   children,
-  params: { id },
+  params,
 }: {
   children: React.ReactNode;
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
+  const { id } = await params;
   if (!ProjectsData.some((project) => String(project.id) === id)) notFound();
   return children;
 }

@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 
-export default function CaseStudyLayout({
+export default async function CaseStudyLayout({
   children,
-  params: { id },
+  params,
 }: {
   children: React.ReactNode;
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
+  const { id } = await params;
   if (id !== "3") notFound();
   return children;
 }
