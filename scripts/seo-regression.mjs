@@ -30,10 +30,17 @@ try {
       title: document.title,
       description: document.querySelector('meta[name="description"]')?.getAttribute("content"),
       canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+      googleVerification: document.querySelector('meta[name="google-site-verification"]')?.getAttribute("content"),
       languages: Object.fromEntries([...document.querySelectorAll('link[rel="alternate"][hreflang]')].map((link) => [link.getAttribute("hreflang"), link.getAttribute("href")])),
       openGraph: document.querySelector('meta[property="og:url"]')?.getAttribute("content"),
+      openGraphTitle: document.querySelector('meta[property="og:title"]')?.getAttribute("content"),
+      openGraphDescription: document.querySelector('meta[property="og:description"]')?.getAttribute("content"),
       socialImage: document.querySelector('meta[property="og:image"]')?.getAttribute("content"),
       twitterCard: document.querySelector('meta[name="twitter:card"]')?.getAttribute("content"),
+      twitterTitle: document.querySelector('meta[name="twitter:title"]')?.getAttribute("content"),
+      twitterDescription: document.querySelector('meta[name="twitter:description"]')?.getAttribute("content"),
+      twitterImage: document.querySelector('meta[name="twitter:image"]')?.getAttribute("content"),
+      icon: document.querySelector('link[rel="icon"]')?.getAttribute("href"),
       headings: document.querySelectorAll("h1").length,
       jsonLd: [...document.querySelectorAll('script[type="application/ld+json"]')].map((script) => JSON.parse(script.textContent)),
     }));
@@ -43,7 +50,7 @@ try {
     const canonical = expected(isLegal ? "/de/impressum" : route);
     const languages = isLegal ? {} : { en: expected(path), de: expected(`/de${path === "/" ? "" : path}`), "x-default": expected(path) };
     const sameUrl = (actual, wanted) => actual && new URL(actual).origin === new URL(wanted).origin && new URL(actual).pathname === new URL(wanted).pathname;
-    if (response.status() !== 200 || !data.title || !data.description || !sameUrl(data.canonical, canonical) || !sameUrl(data.openGraph, canonical) || !data.socialImage?.startsWith(origin) || !data.twitterCard || data.headings !== 1 || Object.entries(languages).some(([lang, url]) => !sameUrl(data.languages[lang], url)) || Object.keys(data.languages).length !== Object.keys(languages).length) {
+    if (response.status() !== 200 || !data.title || !data.description || !sameUrl(data.canonical, canonical) || !sameUrl(data.openGraph, canonical) || data.googleVerification !== "mudaVsZk6kY7NrTjtVS10E26Fm1fVgn4iVYhqI6kjsU" || data.openGraphTitle !== data.title || data.openGraphDescription !== data.description || !data.socialImage?.startsWith(origin) || !data.twitterCard || data.twitterTitle !== data.title || data.twitterDescription !== data.description || !data.twitterImage?.startsWith(origin) || !data.icon || data.headings !== 1 || Object.entries(languages).some(([lang, url]) => !sameUrl(data.languages[lang], url)) || Object.keys(data.languages).length !== Object.keys(languages).length) {
       issues.push({ route, status: response.status(), ...data, expectedCanonical: canonical, expectedLanguages: languages });
     }
     if ((route === "/" || route === "/de" || /^\/(de\/)?projects\/\d+$/.test(route)) && !data.jsonLd.length) issues.push({ route, kind: "missing-json-ld" });

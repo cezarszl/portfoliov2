@@ -34,7 +34,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           height={200}
           sizes="(max-width: 1023px) 128px, 200px"
           loading="eager"
-          alt="Cezary's personal headshot"
+          alt={t("images.portraitAlt")}
         />
       </div>
       <div className="text-center md:pt-28 min-h-24 lg:min-h-56">

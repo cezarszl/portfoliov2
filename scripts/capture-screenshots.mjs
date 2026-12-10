@@ -15,6 +15,7 @@ fs.mkdirSync(output, {recursive: true});
     {name: 'about-mobile', route: '/de/about', width: 375},
     {name: 'projects-desktop', route: '/de/projects', width: 1440},
     {name: 'project-detail-desktop', route: '/de/projects/3', width: 1440},
+    {name: 'legal-mobile', route: '/de/impressum', width: 375},
   ]) {
     const page = await browser.newPage();
     await page.setCacheEnabled(false);

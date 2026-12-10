@@ -7,7 +7,6 @@ const staticPaths = ["/", "/about", "/skills", "/projects", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = siteOrigin;
-  if (!origin) return [];
 
   const paths = [
     ...staticPaths,

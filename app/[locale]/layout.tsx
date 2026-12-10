@@ -21,7 +21,7 @@ export async function generateMetadata({
   if (!isLocale(locale)) notFound();
   const { t } = await initTranslations(locale, i18nNamespaces);
   return {
-    metadataBase: siteOrigin ?? undefined,
+    metadataBase: siteOrigin,
     ...pageMetadata({
       locale,
       path: "/",

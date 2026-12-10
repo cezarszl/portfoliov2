@@ -34,7 +34,7 @@ const About = async ({ params }: { params: Promise<{ locale: string }> }) => {
             src="/images/about.webp"
             width={418}
             height={418}
-            alt="Cezary's personal headshot"
+            alt={t("images.portraitAlt")}
             className="overflow-hidden w-full h-full object-cover border-2 border-gray-300 filter grayscale transition-all duration-500 ease-in-out cursor-cell hover:grayscale-0 hover:scale-102 mb-14"
           />
         </div>
@@ -59,7 +59,7 @@ const About = async ({ params }: { params: Promise<{ locale: string }> }) => {
             src="/images/about.webp"
             width={420}
             height={420}
-            alt="Cezary's personal headshot"
+            alt={t("images.portraitAlt")}
             className="overflow-hidden w-full object-cover border-2 border-gray-300 filter grayscale transition-all duration-500 ease-in-out cursor-cell hover:grayscale-0 hover:scale-102"
           />
         </div>

@@ -72,7 +72,7 @@ export const ProjectsData: Project[] = [
     id: 5,
     title: "Meet App",
     description_en: "Meet is a versatile events app that allows users to filter, explore, and visualize events effortlessly. Whether you're looking for local meetups or exploring events in different cities, Meet has you covered.",
-    description_de: "Meet ist eine vielseitige Veranstaltungs-App, die es Nutzern ermöglicht, Veranstaltungen mühelos zu filtern, zu erkunden und zu visualisieren. Egal ob Sie nach lokalen Meetups suchen oder Veranstaltungen in verschiedenen Städten erkunden wollen, Meet bietet Ihnen was Sie brauchen.",
+    description_de: "Meet ist eine vielseitige Veranstaltungs-App, die es Nutzern ermöglicht, Veranstaltungen mühelos zu filtern, zu erkunden und zu visualisieren. Egal, ob Sie nach lokalen Meetups suchen oder Veranstaltungen in verschiedenen Städten erkunden wollen, Meet bietet Ihnen, was Sie brauchen.",
     cardImage: "/projects/MeetApp.webp",
     technologies: "React, AWS Lambda, OAuth, Google Calendar API",
     gitHubLink: "https://github.com/cezarszl/Meet-App",
@@ -83,7 +83,7 @@ export const ProjectsData: Project[] = [
   {
     id: 6,
     title: "Chat App",
-    description_en: "The Chat App is a mobile application built with React Native and Expo, providing a platform for uses to engage in conversations by sending messages, images, and sharing their location. It is designed to be accessible and functional both online and offline.",
+    description_en: "The Chat App is a mobile application built with React Native and Expo, providing a platform for users to engage in conversations by sending messages, images, and sharing their location. It is designed to be accessible and functional both online and offline.",
     description_de: "Die Chat-App ist eine mobile Anwendung, die mit React Native und Expo entwickelt wurde. Sie bietet eine Plattform für Benutzer, um Gespräche zu führen, indem sie Nachrichten und Bilder senden und ihren Standort teilen. Sie ist so gestaltet, dass sie sowohl online als auch offline zugänglich und funktionsfähig ist.",
     cardImage: "/projects/Chatapp.webp",
     technologies: "React Native, Expo, Google Firebase",

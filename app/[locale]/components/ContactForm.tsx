@@ -18,6 +18,7 @@ const ContactForm = async ({ locale }: { locale: Locale }) => {
             <p className="flex items-center justify-center">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 className="w-5 h-5 mr-2 sm:mr-6"
@@ -29,6 +30,7 @@ const ContactForm = async ({ locale }: { locale: Locale }) => {
             <p className="flex items-center justify-center">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 className="w-5 h-5 mr-2 sm:mr-6"
@@ -39,11 +41,11 @@ const ContactForm = async ({ locale }: { locale: Locale }) => {
               <a href="mailto:cezarszal@gmail.com">cezarszal@gmail.com</a>
             </p>
             <p className="flex items-center justify-center">
-              <SiLinkedin className="w-5 h-5 mr-2 sm:mr-6" />
+              <SiLinkedin aria-hidden="true" className="w-5 h-5 mr-2 sm:mr-6" />
               <a href="https://www.linkedin.com/in/cezary-szal/">LinkedIn</a>
             </p>
             <p className="flex items-center justify-center">
-              <RxGithubLogo className="w-5 h-5 mr-2 sm:mr-6" />
+              <RxGithubLogo aria-hidden="true" className="w-5 h-5 mr-2 sm:mr-6" />
               <a href="https://github.com/cezarszl">GitHub</a>
             </p>
             <p className="mt-12 flex items-center justify-center">

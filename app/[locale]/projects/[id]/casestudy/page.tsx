@@ -37,7 +37,7 @@ export default async function Casestudy({ params }: { params: Promise<{ locale: 
       <div className="grid grid-cols-1">
         <Image
           src="/projects/casestudy/moviescope_logo.webp"
-          alt="MovieScope logo"
+          alt={t("casestudy.logoAlt")}
           width={1500}
           height={843}
           sizes="(min-width: 1024px) 375px, 42vw"

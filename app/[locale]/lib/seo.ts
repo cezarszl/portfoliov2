@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import type { Locale } from "./locale-path";
 import { localePath } from "./locale-path";
 
-const configuredOrigin = process.env.SITE_URL;
+const configuredOrigin = process.env.SITE_URL || "https://portfolio-six-rosy-28.vercel.app";
 
-export const siteOrigin = configuredOrigin ? new URL(configuredOrigin) : null;
+export const siteOrigin = new URL(configuredOrigin);
 
-if (siteOrigin && (siteOrigin.protocol !== "https:" || siteOrigin.pathname !== "/" || siteOrigin.search || siteOrigin.hash)) {
+if (siteOrigin.protocol !== "https:" || siteOrigin.pathname !== "/" || siteOrigin.search || siteOrigin.hash) {
   throw new Error("SITE_URL must be an HTTPS origin without a path, query, or fragment.");
 }
 
-export function absoluteUrl(path: string): string | undefined {
-  return siteOrigin ? new URL(path, siteOrigin).toString() : undefined;
+export function absoluteUrl(path: string): string {
+  return new URL(path, siteOrigin).toString();
 }
 
 export function seoLocalePath(path: string, locale: Locale): string {
@@ -22,7 +22,7 @@ export function seoLocalePath(path: string, locale: Locale): string {
 export function languageAlternates(path: string) {
   const english = absoluteUrl(seoLocalePath(path, "en"));
   const german = absoluteUrl(seoLocalePath(path, "de"));
-  return english && german ? { en: english, de: german, "x-default": english } : undefined;
+  return { en: english, de: german, "x-default": english };
 }
 
 export function pageMetadata({
@@ -48,10 +48,10 @@ export function pageMetadata({
   return {
     title,
     description,
-    alternates: canonical ? {
+    alternates: {
       canonical,
       ...(alternates ? { languages: languageAlternates(path) } : {}),
-    } : undefined,
+    },
     openGraph: {
       type: "website",
       locale: locale === "de" ? "de_DE" : "en_US",
@@ -60,13 +60,13 @@ export function pageMetadata({
       title,
       description,
       url: canonical,
-      images: imageUrl ? [{ url: imageUrl, alt: imageAlt }] : undefined,
+      images: [{ url: imageUrl, alt: imageAlt }],
     },
     twitter: {
       card: "summary",
       title,
       description,
-      images: imageUrl ? [imageUrl] : undefined,
+      images: [imageUrl],
     },
   };
 }

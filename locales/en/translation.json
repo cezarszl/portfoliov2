@@ -28,6 +28,9 @@
             "description": "Read Cezary Szal's MovieScope case study, covering the project's purpose, development, challenges, and screenshots."
         }
     },
+    "images": {
+        "portraitAlt": "Portrait of Cezary Szal"
+    },
     "home": {
         "welcome": "Hey, I'm Cezary 👋",
         "texteffect1": "A passionate",
@@ -98,22 +101,23 @@
         "legalNotice": "Legal notice"
     },
     "casestudy": {
+        "logoAlt": "MovieScope logo",
         "title": "MovieScope Case Study",
         "overview": "Overview",
         "overview_content": "MovieScope is an app built using ReactJS, leveraging previously designed server-side code (including a REST API and database). Users can register an account, log in, and access information on a variety of movies. Additionally, the app allows users to update their personal data and create a list of favorite movies.",
         "purpose": "Purpose",
         "purpose_content": "This project was created as part of my web development bootcamp at CareerFoundry to demonstrate front-end development mastery using the React library.",
-        "figure1": "Figure 1. Main view of the websie (left) and VSCode editor (right)",
+        "figure1": "Figure 1. Main view of the website (left) and VSCode editor (right)",
         "objective": "Objective",
         "objective_content": "The goal of the project was to create a fully responsive client-side interface from scratch, incorporating a range of useful functionalities using popular React libraries. This aimed to refine my skills and enhance my portfolio.",
         "figure2": "Figure 2. Profile view (left) and single movie view (right)",
         "development": "Development process overview",
-        "development_content": "The app was developed as a React single-page application, with interactions facilitated by Axios for API communication. Bootstrap was utilized for design elements, while Redux managed state across the application. React Hook Form and Zod were employed for form validation, ensuring data integrity. Additionally, React Toastify provided notifications for user interactions. The app's structure was organized with separate views and components, including login, signup, movie display, and profile manage.",
+        "development_content": "The app was developed as a React single-page application, with interactions facilitated by Axios for API communication. Bootstrap was utilized for design elements, while Redux managed state across the application. React Hook Form and Zod were employed for form validation, ensuring data integrity. Additionally, React Toastify provided notifications for user interactions. The app's structure was organized with separate views and components, including login, signup, movie display, and profile management.",
         "duration": "Duration",
         "duration_content": "Crafting the client-side interface demanded significantly more time compared to designing the server-side architecture. The process involved immersing myself in various new concepts to achieve the desired outcome. Also, a considerable amount of time was dedicated to improving the UI and layout design to ensure optimal user experience.",
         "figure3": "Figure 3. Login view (left) and registration view (right).",
         "challenges": "Challenges",
-        "challenges_content": "This project really required me to learn of lot of new things. I encountered the greatest challenge in grasping the Redux library and seamlessly integrating my layout with Bootstrap using CSS. However, despite these hurdles, I enjoyed working on this project, making it my favorite one thus far.",
+        "challenges_content": "This project really required me to learn a lot of new things. I encountered the greatest challenge in grasping the Redux library and seamlessly integrating my layout with Bootstrap using CSS. However, despite these hurdles, I enjoyed working on this project, making it my favorite one thus far.",
         "futuresteps": "Future Steps",
         "futuresteps_content": "During my free time, I continue to enhance the project by adding new functionalities such as Forgotten Password, integration with Google Authentication, and the ability for users to rate movies. These additions serve as opportunities for me to further polish my JavaScript skills and strengthen my understanding of web development practices.",
         "finalthoughts": "Final Thoughts",
