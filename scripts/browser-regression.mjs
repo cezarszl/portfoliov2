@@ -129,6 +129,12 @@ async function visit(page, route) {
 
     await page.goto(base + "/de", {waitUntil: "domcontentloaded"});
     await page.waitForSelector("#tsparticles canvas", {timeout: 10000});
+    const offscreenAutoplay = await page.evaluate(() => [...document.querySelectorAll(".swiper")].map((element) => element.swiper?.autoplay?.running ?? false));
+    if (offscreenAutoplay.some(Boolean)) issues.push({kind: "offscreen-swiper", offscreenAutoplay});
+    await page.$eval(".swiper", (element) => element.scrollIntoView());
+    await page.waitForFunction(() => [...document.querySelectorAll(".swiper")].some((element) => element.swiper?.autoplay?.running));
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForFunction(() => [...document.querySelectorAll(".swiper")].every((element) => !element.swiper?.autoplay?.running));
     await visit(page, "/de/skills");
     await page.waitForFunction(() => [...document.querySelectorAll(".swiper")].length === 2);
     const autoplay = await page.evaluate(() => [...document.querySelectorAll(".swiper")].map((element) => element.swiper?.autoplay?.running ?? false));

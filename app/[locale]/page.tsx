@@ -23,7 +23,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           className="rounded-full border-4 border-gray-300 shadow-lg transform transition-all md:hover:scale-105"
           width={200}
           height={200}
-          loading="lazy"
+          sizes="(max-width: 1023px) 128px, 200px"
+          loading="eager"
           alt="Cezary's personal headshot"
         />
       </div>

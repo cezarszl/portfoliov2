@@ -14,12 +14,20 @@ const SkillsCarousel = () => {
   const secondSwiper = useRef<SwiperInstance | null>(null);
 
   useEffect(() => {
-    for (const swiper of [firstSwiper.current, secondSwiper.current]) {
-      if (!swiper) continue;
-      swiper.params.speed = reducedMotion ? 0 : 5000;
-      if (reducedMotion) swiper.autoplay.stop();
-      else swiper.autoplay.start();
+    const swipers = [firstSwiper.current, secondSwiper.current].filter((swiper): swiper is SwiperInstance => swiper !== null);
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const swiper = swipers.find((item) => item.el === entry.target);
+        if (!swiper) continue;
+        swiper.params.speed = reducedMotion ? 0 : 5000;
+        if (reducedMotion || !entry.isIntersecting) swiper.autoplay.stop();
+        else swiper.autoplay.start();
+      }
+    });
+    for (const swiper of swipers) {
+      observer.observe(swiper.el);
     }
+    return () => observer.disconnect();
   }, [reducedMotion]);
 
   return (
@@ -27,7 +35,7 @@ const SkillsCarousel = () => {
       <Swiper
         onSwiper={(swiper) => {
           firstSwiper.current = swiper;
-          if (reducedMotion) swiper.autoplay.stop();
+          swiper.autoplay.stop();
         }}
         slidesPerView={5}
         loop={true}
@@ -60,7 +68,7 @@ const SkillsCarousel = () => {
       <Swiper
         onSwiper={(swiper) => {
           secondSwiper.current = swiper;
-          if (reducedMotion) swiper.autoplay.stop();
+          swiper.autoplay.stop();
         }}
         slidesPerView={5}
         loop={true}

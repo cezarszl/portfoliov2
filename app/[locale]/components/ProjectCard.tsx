@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
@@ -10,7 +11,7 @@ import { useReducedMotion } from "../lib/use-reduced-motion";
 
 interface ProjectCardProps {
   id: number;
-  image: string;
+  imageElement: ReactNode;
   title: string;
   description: string;
   technologies: string;
@@ -21,7 +22,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({
   id,
-  image,
+  imageElement,
   title,
   description,
   technologies,
@@ -58,13 +59,14 @@ export default function ProjectCard({
         <button
           ref={frontButton}
           type="button"
-          style={{ backgroundImage: `url(${image})` }}
-          className="flip-card-front inset-0 w-full h-full bg-cover bg-center cursor-pointer focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#55e6a5]"
+          className="flip-card-front inset-0 w-full h-full cursor-pointer focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#55e6a5]"
           onClick={handleFlip}
           tabIndex={isFlipped ? -1 : 0}
           aria-hidden={isFlipped}
           aria-label={t("projectcard.showDetails", { title })}
-        />
+        >
+          {imageElement}
+        </button>
         <div
           className="flip-card-back inset-0 w-full h-full group bg-black text-white flex flex-col px-6 overflow-y-auto"
           aria-hidden={!isFlipped}

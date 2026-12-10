@@ -2,8 +2,9 @@ import { ProjectsData, projectDescription } from "../lib/projects-data";
 import type { Locale } from "../lib/locale-path";
 import initTranslations from "@/app/i18n";
 import ProjectCard from "./ProjectCard";
+import Image from "next/image";
 
-export default async function ProjectsSection({ locale }: { locale: Locale }) {
+export default async function ProjectsSection({ locale, prioritizeFirstImage = false }: { locale: Locale; prioritizeFirstImage?: boolean }) {
   const { t } = await initTranslations(locale, ["translation"]);
   return (
     <>
@@ -12,14 +13,27 @@ export default async function ProjectsSection({ locale }: { locale: Locale }) {
         <p className="text-base md:text-lg lg:text-xl md:mb-10">{t("projects.subtitle")}</p>
       </div>
       <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-24 justify-items-center">
-        {ProjectsData.map((project) => (
+        {ProjectsData.map((project, index) => (
           <ProjectCard
             key={project.id}
             id={project.id}
             title={project.title}
             description={projectDescription(project, locale)}
             technologies={project.technologies}
-            image={project.cardImage}
+            imageElement={
+              <Image
+                src={project.cardImage}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(min-width: 1024px) 400px, (min-width: 640px) 400px, calc(100vw - 40px)"
+                quality={85}
+                className="object-cover object-center"
+                {...(prioritizeFirstImage && index === 0
+                  ? { preload: true, fetchPriority: "high" }
+                  : { loading: "lazy" })}
+              />
+            }
             gitHubLink={project.gitHubLink}
             demoLink={project.demoLink}
             locale={locale}

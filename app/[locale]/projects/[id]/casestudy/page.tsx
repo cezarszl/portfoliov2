@@ -24,6 +24,7 @@ export default async function Casestudy({ params }: { params: Promise<{ locale: 
           alt="logo"
           width={1500}
           height={843}
+          sizes="(min-width: 1024px) 375px, 42vw"
           className="justify-self-end w-5/12 h-5/12 col-span-2"
         />
         <div className="my-12 text-center">
@@ -47,6 +48,7 @@ export default async function Casestudy({ params }: { params: Promise<{ locale: 
                 alt="moviescope1"
                 width={1500}
                 height={843}
+                sizes="(min-width: 1024px) 750px, 80vw"
                 className="block w-10/12 h-10/12 mx-auto"
               />
             </Zoom>
@@ -67,6 +69,7 @@ export default async function Casestudy({ params }: { params: Promise<{ locale: 
                 alt="moviescope2"
                 width={1500}
                 height={843}
+                sizes="(min-width: 1024px) 825px, 90vw"
                 className="block w-11/12 h-11/12 mx-auto"
               />
             </Zoom>
@@ -93,6 +96,7 @@ export default async function Casestudy({ params }: { params: Promise<{ locale: 
                 alt="moviescope3"
                 width={1500}
                 height={843}
+                sizes="(min-width: 1024px) 825px, 90vw"
                 className="block w-11/12 h-11/12 mx-auto"
               />
             </Zoom>

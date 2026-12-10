@@ -8,7 +8,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   if (!isLocale(locale)) notFound();
   return (
     <PageShell className="mx-10 md:mx-auto my-32">
-      <ProjectsSection locale={locale} />
+      <ProjectsSection locale={locale} prioritizeFirstImage />
     </PageShell>
   );
 }

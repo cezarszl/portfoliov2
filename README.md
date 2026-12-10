@@ -34,6 +34,8 @@ The suite checks 14 routes at 320, 375, 768, 1024, and 1440 pixels (70 combinati
 
 For visual snapshots and initial JavaScript transfer measurements, run `npm run capture:screenshots -- /tmp/portfolio-capture` while the production server is running. It uses fixed viewports, device scale factor 1, loaded fonts, and reduced motion. The output directory contains four screenshots and `metrics.json`. The transfer figures count Chrome's encoded bytes for initial local `/_next/static/` script responses; they are route-specific measurements, not total application bundle size.
 
+For Lighthouse lab audits, use **Node.js 22.19+** and run `npm run audit:performance -- /tmp/portfolio-performance` against the same production server. The script runs three mobile or desktop samples for each configured English/German Home and Projects case, saves each Lighthouse JSON report, and writes median metrics to `summary.json`. `LIGHTHOUSE_RUNS` changes the sample count; `PERF_CASES=projects-en-mobile` selects a configured case for a focused check. Keep Chrome, network conditions, and server image-cache state comparable when comparing results. Lighthouse's simulated lab scores and TBT are not real-user Core Web Vitals data; this project has no field INP dataset.
+
 ## Architectural decisions and limitations
 
 - The mobile menu remains shared state because opening it shifts page content. Static page content is passed as server-rendered children through a small client `PageShell`.
@@ -41,3 +43,4 @@ For visual snapshots and initial JavaScript transfer measurements, run `npm run 
 - `experimental.optimisticRouting` remains disabled in `next.config.mjs`. With it enabled, Next.js 16.5.1 produced RSC prefetch 404s for the default-locale rewrite. Remove the workaround only after an upstream fix and a clean browser regression run.
 - ESLint 9 remains pinned. The `eslint-plugin-react` version included with `eslint-config-next` does not declare ESLint 10 peer compatibility.
 - Tailwind CSS remains on version 3. Typography, colors, layout, images, content, and animation behavior are intentionally preserved.
+- Project-card images use responsive `next/image` variants. The first card is preloaded only on the dedicated Projects page, where it is the observed LCP element; cards farther down the page load lazily. The locally bundled variable fonts are served as WOFF2 with their original licenses retained.

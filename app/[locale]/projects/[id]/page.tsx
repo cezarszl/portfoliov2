@@ -41,6 +41,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; l
               alt={project.title}
               width={1500}
               height={843}
+              sizes="(min-width: 1024px) 900px, calc(100vw - 32px)"
               className="z-10 w-"
             />
           </Zoom>
@@ -50,6 +51,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; l
               alt={project.title}
               width={1500}
               height={843}
+              sizes="(min-width: 1024px) 900px, calc(100vw - 32px)"
               className="z-10"
             />
           </Zoom>
