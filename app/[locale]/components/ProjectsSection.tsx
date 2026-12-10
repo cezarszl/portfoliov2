@@ -4,12 +4,14 @@ import initTranslations from "@/app/i18n";
 import ProjectCard from "./ProjectCard";
 import Image from "next/image";
 
-export default async function ProjectsSection({ locale, prioritizeFirstImage = false }: { locale: Locale; prioritizeFirstImage?: boolean }) {
+export default async function ProjectsSection({ locale, prioritizeFirstImage = false, headingLevel = 1 }: { locale: Locale; prioritizeFirstImage?: boolean; headingLevel?: 1 | 2 }) {
   const { t } = await initTranslations(locale, ["translation"]);
   return (
     <>
       <div className="text-center">
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">{t("projects.title")}</h1>
+        {headingLevel === 1
+          ? <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">{t("projects.title")}</h1>
+          : <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">{t("projects.title")}</h2>}
         <p className="text-base md:text-lg lg:text-xl md:mb-10">{t("projects.subtitle")}</p>
       </div>
       <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-24 justify-items-center">
@@ -34,6 +36,7 @@ export default async function ProjectsSection({ locale, prioritizeFirstImage = f
                   : { loading: "lazy" })}
               />
             }
+            headingLevel={headingLevel === 1 ? 2 : 3}
             gitHubLink={project.gitHubLink}
             demoLink={project.demoLink}
             locale={locale}

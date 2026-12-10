@@ -17,7 +17,7 @@ const Footer = ({ locale, legalNotice }: { locale: Locale; legalNotice: string }
               href={footerLink.link}
               className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55e6a5]"
             >
-              <footerLink.icon className="md:w-5 md:h-5 w-4 h-4" />
+              <footerLink.icon aria-hidden="true" className="md:w-5 md:h-5 w-4 h-4" />
             </Link>
           ))}
         </div>

@@ -12,6 +12,12 @@ A bilingual (English and German) portfolio built with Next.js 16.5.1, React 19.3
 - `npm run build` makes the production build; `npm run start -- -p 3107` serves it locally.
 - `npm audit` checks registry advisories.
 
+## Search metadata and deployment origin
+
+Set `SITE_URL` to the verified HTTPS production origin before building for deployment (for example, `SITE_URL=https://your-domain.example` after replacing the example with the real domain). It must have no path, query, or fragment. The repository currently does not contain a verified production domain. Without `SITE_URL`, local builds still work, but absolute canonical links, hreflang links, social image URLs, JSON-LD URLs, and sitemap entries are intentionally omitted rather than pointing to a guessed host. `app/robots.ts` emits a sitemap reference only when the origin is configured. Configure the actual domain in the deployment environment and verify `/sitemap.xml` and `/robots.txt` there before submitting the sitemap to search engines.
+
+English canonical URLs are unprefixed; German canonical URLs begin with `/de`. The unchanged English `/impressum` route serves German legal text, so its metadata points to `/de/impressum` as canonical and only the German legal route appears in the sitemap. Translating the legal text requires separate content and legal review.
+
 Run lint, type-check, and build separately: Next.js 16 does not run ESLint during `next build`.
 
 ## Project structure
@@ -31,6 +37,8 @@ The translation provider supplies client widgets; Server Components use `initTra
 Install Google Chrome or Chromium and set `CHROME_PATH` if it is not at `/usr/bin/google-chrome`. Build and start the production server in one terminal, then run `npm run test:browser` in another. Set `PORTFOLIO_BASE_URL` when the server is not at `http://127.0.0.1:3107`.
 
 The suite checks 14 routes at 320, 375, 768, 1024, and 1440 pixels (70 combinations), plus navigation, locale switching, project-card keyboard behavior, image zoom, animations, reduced motion, missing demo links, invalid-route 404s, contact-form rendering, console errors, and failed local requests. It does **not** submit the contact form.
+
+With `SITE_URL` set to the same origin used at build time, `npm run test:seo` checks route titles and descriptions, canonicals, language alternates, social tags, primary headings, JSON-LD, the sitemap, robots, and invalid-route indexing behavior against the running production server.
 
 For visual snapshots and initial JavaScript transfer measurements, run `npm run capture:screenshots -- /tmp/portfolio-capture` while the production server is running. It uses fixed viewports, device scale factor 1, loaded fonts, and reduced motion. The output directory contains four screenshots and `metrics.json`. The transfer figures count Chrome's encoded bytes for initial local `/_next/static/` script responses; they are route-specific measurements, not total application bundle size.
 

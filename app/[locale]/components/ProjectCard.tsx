@@ -12,6 +12,7 @@ import { useReducedMotion } from "../lib/use-reduced-motion";
 interface ProjectCardProps {
   id: number;
   imageElement: ReactNode;
+  headingLevel?: 2 | 3;
   title: string;
   description: string;
   technologies: string;
@@ -23,6 +24,7 @@ interface ProjectCardProps {
 export default function ProjectCard({
   id,
   imageElement,
+  headingLevel = 2,
   title,
   description,
   technologies,
@@ -80,7 +82,9 @@ export default function ProjectCard({
             aria-label={t("projectcard.showImage", { title })}
           />
           <div className="relative pointer-events-none flex flex-col gap-5">
-            <h2 className="text-white text-2xl font-semibold">{title}</h2>
+            {headingLevel === 2
+              ? <h2 className="text-white text-2xl font-semibold">{title}</h2>
+              : <h3 className="text-white text-2xl font-semibold">{title}</h3>}
             <p className="text-white text-base text-left sm:text-justify">{description}</p>
             <p className="text-white text-base text-center">
               {t("projectcard.techstack")}:

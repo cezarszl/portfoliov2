@@ -1,4 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import initTranslations from "@/app/i18n";
+import { isLocale } from "../lib/locale-path";
+import { pageMetadata } from "../lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { t } = await initTranslations("de", ["translation"]);
+  return pageMetadata({ locale: "de", path: "/impressum", title: t("seo.legal.title"), description: t("seo.legal.description"), alternates: false });
+}
 
 const Impressum = () => {
   return (

@@ -4,6 +4,15 @@ import { isLocale } from "../lib/locale-path";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import initTranslations from "@/app/i18n";
+import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { t } = await initTranslations(locale, ["translation"]);
+  return pageMetadata({ locale, path: "/contact", title: t("seo.contact.title"), description: t("seo.contact.description") });
+}
 
 const Contact = async ({ params }: { params: Promise<{ locale: string }> }) => {
   const { locale } = await params;

@@ -7,6 +7,24 @@ import { isLocale } from "../../lib/locale-path";
 import PageShell from "../../components/PageShell";
 import initTranslations from "@/app/i18n";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { absoluteUrl, jsonLd, pageMetadata, seoLocalePath } from "../../lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string; locale: string }> }): Promise<Metadata> {
+  const { id, locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const project = ProjectsData.find((item) => String(item.id) === id);
+  if (!project) notFound();
+  const description = projectDescription(project, locale).split(". ")[0] + ".";
+  return pageMetadata({
+    locale,
+    path: `/projects/${id}`,
+    title: `${project.title} | Cezary Szal`,
+    description,
+    image: project.cardImage,
+    imageAlt: project.title,
+  });
+}
 
 export default async function Page({ params }: { params: Promise<{ id: string; locale: string }> }) {
   const { id, locale } = await params;
@@ -15,9 +33,21 @@ export default async function Page({ params }: { params: Promise<{ id: string; l
   const project = ProjectsData.find((project) => project.id === projectId);
   if (!project) notFound();
   const { t } = await initTranslations(locale, ["translation"]);
+  const projectUrl = absoluteUrl(seoLocalePath(`/projects/${id}`, locale));
 
   return (
     <PageShell className="mx-auto my-32">
+      {projectUrl && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        name: project.title,
+        description: projectDescription(project, locale),
+        url: projectUrl,
+        image: absoluteUrl(project.cardImage),
+        inLanguage: locale,
+        creator: { "@type": "Person", name: "Cezary Szal" },
+        codeRepository: project.gitHubLink,
+      }) }} />}
       <div>
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold">
           {project.title}
@@ -38,7 +68,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; l
           <Zoom>
             <Image
               src={project.imagePath1}
-              alt={project.title}
+              alt={`${project.title} – ${t("projects.details.screenshots")} 1`}
               width={1500}
               height={843}
               sizes="(min-width: 1024px) 900px, calc(100vw - 32px)"
@@ -48,7 +78,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; l
           <Zoom>
             <Image
               src={project.imagePath2}
-              alt={project.title}
+              alt={`${project.title} – ${t("projects.details.screenshots")} 2`}
               width={1500}
               height={843}
               sizes="(min-width: 1024px) 900px, calc(100vw - 32px)"

@@ -1,4 +1,33 @@
 {
+    "seo": {
+        "home": {
+            "title": "Cezary Szal | Full-Stack-Entwickler",
+            "description": "Entdecken Sie Cezary Szals Portfolio mit Webprojekten, Fähigkeiten und Kontaktmöglichkeiten."
+        },
+        "about": {
+            "title": "Über Cezary Szal | Full-Stack-Entwickler",
+            "description": "Erfahren Sie mehr über Cezary Szals Hintergrund und seine Arbeit in der Front-End- und Back-End-Entwicklung."
+        },
+        "skills": {
+            "title": "Fähigkeiten & Technologien | Cezary Szal",
+            "description": "Entdecken Sie die Fähigkeiten und Technologien aus Cezary Szals Webentwicklungsportfolio."
+        },
+        "projects": {
+            "title": "Projekte | Cezary Szal",
+            "description": "Entdecken Sie Cezary Szals Web- und Mobilprojekte mit Technologien, Screenshots und Quellcode."
+        },
+        "contact": {
+            "title": "Kontakt | Cezary Szal",
+            "description": "Kontaktieren Sie Cezary Szal zu Möglichkeiten und Fragen rund um Webentwicklung."
+        },
+        "legal": {
+            "title": "Impressum | Cezary Szal",
+            "description": "Impressum und Kontaktdaten zu Cezary Szals Portfolio."
+        },
+        "caseStudy": {
+            "description": "Lesen Sie Cezary Szals MovieScope-Fallstudie über Ziele, Entwicklung, Herausforderungen und Screenshots des Projekts."
+        }
+    },
     "home": {
         "welcome": "Hey, ich bin Cezary 👋",
         "texteffect1": "Leidenschaftlicher",

@@ -5,6 +5,22 @@ import { isLocale } from "../../../lib/locale-path";
 import PageShell from "../../../components/PageShell";
 import initTranslations from "@/app/i18n";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { pageMetadata } from "../../../lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string; locale: string }> }): Promise<Metadata> {
+  const { id, locale } = await params;
+  if (!isLocale(locale) || id !== "3") notFound();
+  const { t } = await initTranslations(locale, ["translation"]);
+  return pageMetadata({
+    locale,
+    path: `/projects/${id}/casestudy`,
+    title: `${t("casestudy.title")} | Cezary Szal`,
+    description: t("seo.caseStudy.description"),
+    image: "/projects/casestudy/moviescope.webp",
+    imageAlt: "MovieScope project preview",
+  });
+}
 
 export default async function Casestudy({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -21,7 +37,7 @@ export default async function Casestudy({ params }: { params: Promise<{ locale: 
       <div className="grid grid-cols-1">
         <Image
           src="/projects/casestudy/moviescope_logo.webp"
-          alt="logo"
+          alt="MovieScope logo"
           width={1500}
           height={843}
           sizes="(min-width: 1024px) 375px, 42vw"
@@ -45,7 +61,7 @@ export default async function Casestudy({ params }: { params: Promise<{ locale: 
             <Zoom>
               <Image
                 src="/projects/casestudy/moviescope1.webp"
-                alt="moviescope1"
+                alt={t("casestudy.figure1")}
                 width={1500}
                 height={843}
                 sizes="(min-width: 1024px) 750px, 80vw"
@@ -66,7 +82,7 @@ export default async function Casestudy({ params }: { params: Promise<{ locale: 
             <Zoom>
               <Image
                 src="/projects/casestudy/moviescope2.webp"
-                alt="moviescope2"
+                alt={t("casestudy.figure2")}
                 width={1500}
                 height={843}
                 sizes="(min-width: 1024px) 825px, 90vw"
@@ -93,7 +109,7 @@ export default async function Casestudy({ params }: { params: Promise<{ locale: 
             <Zoom>
               <Image
                 src="/projects/casestudy/moviescope3.webp"
-                alt="moviescope3"
+                alt={t("casestudy.figure3")}
                 width={1500}
                 height={843}
                 sizes="(min-width: 1024px) 825px, 90vw"

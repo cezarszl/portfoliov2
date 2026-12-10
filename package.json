@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test:browser": "node scripts/browser-regression.mjs",
+    "test:seo": "node scripts/seo-regression.mjs",
     "capture:screenshots": "node scripts/capture-screenshots.mjs",
     "audit:performance": "node scripts/performance-audit.mjs"
   },

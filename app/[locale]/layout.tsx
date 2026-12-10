@@ -8,13 +8,31 @@ import initTranslations from "@/app/i18n";
 import i18nConfig from "@/app/i18nConfig";
 import TranslationProvider from "@/app/[locale]/components/TranslationProvider";
 import { isLocale } from "./lib/locale-path";
+import { pageMetadata, siteOrigin } from "./lib/seo";
 
 const i18nNamespaces = ["translation"];
 
-export const metadata: Metadata = {
-  title: "Cezary Szal - Web Developer",
-  description: "Cezary Szal - Web Developer",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { t } = await initTranslations(locale, i18nNamespaces);
+  return {
+    metadataBase: siteOrigin ?? undefined,
+    ...pageMetadata({
+      locale,
+      path: "/",
+      title: t("seo.home.title"),
+      description: t("seo.home.description"),
+    }),
+    verification: {
+      google: "mudaVsZk6kY7NrTjtVS10E26Fm1fVgn4iVYhqI6kjsU",
+    },
+  };
+}
 
 export function generateStaticParams() {
   return i18nConfig.locales.map((locale) => ({ locale }));
@@ -41,7 +59,12 @@ export default async function Layout({
           resources={resources}
           namespaces={i18nNamespaces}
         >
-          <ContainerLayout locale={locale} legalNotice={t("footer.legalNotice")}>{children}</ContainerLayout>
+          <ContainerLayout
+            locale={locale}
+            legalNotice={t("footer.legalNotice")}
+          >
+            {children}
+          </ContainerLayout>
         </TranslationProvider>
       </body>
     </html>

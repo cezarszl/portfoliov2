@@ -10,13 +10,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, localePath } from "./lib/locale-path";
 import initTranslations from "@/app/i18n";
+import { absoluteUrl, jsonLd, seoLocalePath } from "./lib/seo";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { t } = await initTranslations(locale, ["translation"]);
+  const homeUrl = absoluteUrl(seoLocalePath("/", locale));
   return (
     <PageShell className="mx-4 md:mx-auto my-12">
+      {homeUrl && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Person", "@id": `${homeUrl}#person`, name: "Cezary Szal", url: homeUrl, image: absoluteUrl("/images/about.webp"), sameAs: ["https://github.com/cezarszl", "https://www.linkedin.com/in/cezary-szal/", "https://twitter.com/cezarszl"] },
+          { "@type": "WebSite", "@id": `${homeUrl}#website`, name: "Cezary Szal Portfolio", url: homeUrl, inLanguage: locale },
+        ],
+      }) }} />}
       <div className="max-w-32 lg:max-w-lg w-[200px] h-[200px] mx-auto">
         <Image
           src="/images/profile.webp"
@@ -61,10 +70,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </Link>
       </div>
       <div className="mt-40">
-        <SkillsSection locale={locale} />
+        <SkillsSection locale={locale} headingLevel={2} />
       </div>
       <div className="mt-12">
-        <ProjectsSection locale={locale} />
+        <ProjectsSection locale={locale} headingLevel={2} />
       </div>
     </PageShell>
   );
