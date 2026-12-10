@@ -6,11 +6,16 @@ export interface Project {
   description_en: string;
   description_de: string;
   cardImage: string;
+  socialImage?: string;
   technologies: string;
   gitHubLink: string;
   demoLink: string;
-  imagePath1: string;
-  imagePath2: string;
+  imagePath1?: string;
+  imagePath2?: string;
+  applicationLink?: string;
+  metaDescription_en?: string;
+  metaDescription_de?: string;
+  detailSections?: { heading_en: string; heading_de: string; body_en: string; body_de: string }[];
 }
 
 export function projectDescription(project: Project, locale: Locale): string {
@@ -19,6 +24,40 @@ export function projectDescription(project: Project, locale: Locale): string {
 
 export const ProjectsData: Project[] = [
   {
+    id: 8,
+    title: "FitJournal AI",
+    description_en: "A full-stack nutrition and activity journal with meal macros, weight tracking, goals and progress statistics. Its German-first public demo uses fictional data and makes no live provider calls.",
+    description_de: "Ein Full-Stack-Ernährungs- und Aktivitätstagebuch mit Makroberechnung, Gewichtserfassung, Zielen und Fortschrittsstatistiken. Die deutschsprachige öffentliche Demo nutzt fiktive Daten und stellt keine Anfragen an externe Anbieter.",
+    metaDescription_en: "FitJournal AI: a deployed Next.js nutrition and activity journal with PostgreSQL, Prisma and a safe interactive demo using fictional data.",
+    metaDescription_de: "FitJournal AI: ein veröffentlichtes Next.js-Tagebuch für Ernährung und Aktivitäten mit PostgreSQL, Prisma und einer interaktiven Demo mit fiktiven Daten.",
+    cardImage: "/projects/FitJournalAI-graphic.svg",
+    socialImage: "/projects/FitJournalAI-social.png",
+    technologies: "Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Prisma, Better Auth",
+    gitHubLink: "https://github.com/cezarszl/fitjournal-ai",
+    demoLink: "https://fitjournal-ai.vercel.app/demo",
+    applicationLink: "https://fitjournal-ai.vercel.app",
+    detailSections: [
+      {
+        heading_en: "Architecture and reliability",
+        heading_de: "Architektur und Zuverlässigkeit",
+        body_en: "Built with the Next.js App Router, React, TypeScript and Tailwind CSS. PostgreSQL and Prisma persist journal data; Better Auth protects the private owner application. Server-side validation, multilingual forms and automated tests support reliable operation on Vercel.",
+        body_de: "Entwickelt mit Next.js App Router, React, TypeScript und Tailwind CSS. PostgreSQL und Prisma speichern die Journaldaten; Better Auth schützt die private Anwendung des Eigentümers. Serverseitige Validierung, mehrsprachige Formulare und automatisierte Tests unterstützen den Betrieb auf Vercel."
+      },
+      {
+        heading_en: "Journal and integrations",
+        heading_de: "Tagebuch und Integrationen",
+        body_en: "The private application supports daily nutrition and activity entries, meal logging with calorie and macro calculations, weight tracking, goals, progress statistics, a food library and reusable meal templates. It also includes AI-assisted quick entry and analysis, plus Strava OAuth and activity import. The interface supports Polish, English and German.",
+        body_de: "Die private Anwendung bietet tägliche Ernährungs- und Aktivitätseinträge, Mahlzeiten mit Kalorien- und Makroberechnung, Gewichtserfassung, Ziele, Fortschrittsstatistiken, eine Lebensmitteldatenbank und wiederverwendbare Mahlzeitenvorlagen. Dazu kommen KI-gestützte Schnelleingabe und Analyse sowie Strava OAuth und Aktivitätsimport. Die Oberfläche unterstützt Polnisch, Englisch und Deutsch."
+      },
+      {
+        heading_en: "Public demo and privacy",
+        heading_de: "Öffentliche Demo und Datenschutz",
+        body_en: "The interactive portfolio demo is isolated from the private owner application. It starts in German, uses fictional data and does not connect to real Strava accounts or make paid AI provider calls. The owner application requires sign-in; its data is not available in the demo.",
+        body_de: "Die interaktive Portfolio-Demo ist von der privaten Anwendung getrennt. Sie startet auf Deutsch, verwendet fiktive Daten und verbindet sich weder mit echten Strava-Konten noch mit kostenpflichtigen KI-Diensten. Die Anwendung des Eigentümers erfordert eine Anmeldung; ihre Daten sind in der Demo nicht zugänglich."
+      }
+    ]
+  },
+  {
     id: 1,
     title: "QuickShop (React)",
     description_en: "QuickShop is a modern e-commerce frontend built with React and Vite. It integrates with a NestJS-based API to offer product browsing, filtering, favorite management, secure Stripe checkout, and user authentication via JWT or Google OAuth. Zustand manages state, and forms are validated with Zod and React Hook Form.",
@@ -26,7 +65,7 @@ export const ProjectsData: Project[] = [
     cardImage: "/projects/QuickShop.webp",
     technologies: "React, TypeScript, Zustand, Stripe, Google OAuth, CSS Modules",
     gitHubLink: "https://github.com/cezarszl/Quickshop-frontend-vite",
-    demoLink: "https://quickshop-frontend-vite.vercel.app/",
+    demoLink: "",
     imagePath1: "/projects/project_details/quickshop1.webp",
     imagePath2: "/projects/project_details/quickshop2.webp"
   },
@@ -38,7 +77,7 @@ export const ProjectsData: Project[] = [
     cardImage: "/projects/QuickShopAPI.webp",
     technologies: "NestJS, PostgreSQL, Prisma ORM, Docker, Stripe, Swagger",
     gitHubLink: "https://github.com/cezarszl/QuickShopAPI",
-    demoLink: "https://quickshopapi-844fd64d6465.herokuapp.com/api",
+    demoLink: "",
     imagePath1: "/projects/project_details/quickshopapi1.webp",
     imagePath2: "/projects/project_details/quickshopapi2.webp"
   }
@@ -64,7 +103,7 @@ export const ProjectsData: Project[] = [
     cardImage: "/projects/MovieScopeAPI.webp",
     technologies: "Node.js, MongoDB, Express",
     gitHubLink: "https://github.com/cezarszl/MovieScope-API",
-    demoLink: "https://cezarszlmyflix-0212aa467a8d.herokuapp.com/",
+    demoLink: "",
     imagePath1: "/projects/project_details/moviescopeapi1.webp",
     imagePath2: "/projects/project_details/moviescopeapi2.webp",
   },
@@ -75,8 +114,8 @@ export const ProjectsData: Project[] = [
     description_de: "Meet ist eine vielseitige Veranstaltungs-App, die es Nutzern ermöglicht, Veranstaltungen mühelos zu filtern, zu erkunden und zu visualisieren. Egal, ob Sie nach lokalen Meetups suchen oder Veranstaltungen in verschiedenen Städten erkunden wollen, Meet bietet Ihnen, was Sie brauchen.",
     cardImage: "/projects/MeetApp.webp",
     technologies: "React, AWS Lambda, OAuth, Google Calendar API",
-    gitHubLink: "https://github.com/cezarszl/Meet-App",
-    demoLink: "https://cezarszl.github.io/meet/",
+    gitHubLink: "",
+    demoLink: "",
     imagePath1: "/projects/project_details/meet1.webp",
     imagePath2: "/projects/project_details/meet2.webp",
   },
@@ -87,7 +126,7 @@ export const ProjectsData: Project[] = [
     description_de: "Die Chat-App ist eine mobile Anwendung, die mit React Native und Expo entwickelt wurde. Sie bietet eine Plattform für Benutzer, um Gespräche zu führen, indem sie Nachrichten und Bilder senden und ihren Standort teilen. Sie ist so gestaltet, dass sie sowohl online als auch offline zugänglich und funktionsfähig ist.",
     cardImage: "/projects/Chatapp.webp",
     technologies: "React Native, Expo, Google Firebase",
-    gitHubLink: "https://github.com/cezarszl/chatapp",
+    gitHubLink: "",
     demoLink: "",
     imagePath1: "/projects/project_details/chatapp1.webp",
     imagePath2: "/projects/project_details/chatapp2.webp",
@@ -99,8 +138,8 @@ export const ProjectsData: Project[] = [
     description_de: "MovieScope ist eine auf Angular basierende Anwendung, die als Filmdatenbank dient und es den Benutzern ermöglicht, detaillierte Informationen über Filme, Regisseure und Genres zu erkunden. Benutzer können sich registrieren, um Profile zu erstellen und ihre Lieblingsfilme zu speichern.",
     cardImage: "/projects/MovieScope_Angular.webp",
     technologies: "Angular, Angular Material, Node.js, TypeScript",
-    gitHubLink: "https://github.com/cezarszl/MovieScope-client-Angular",
-    demoLink: "https://cezarszl.github.io/MovieScope-client-Angular/",
+    gitHubLink: "",
+    demoLink: "",
     imagePath1: "/projects/project_details/myflixangular1.webp",
     imagePath2: "/projects/project_details/myflixangular2.webp",
   },

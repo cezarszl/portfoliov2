@@ -14,7 +14,7 @@
         },
         "projects": {
             "title": "Projects | Cezary Szal",
-            "description": "Browse Cezary Szal's web and mobile development projects, technologies, screenshots, and source code."
+            "description": "Explore Cezary Szal's web and mobile projects, led by FitJournal AI, a deployed full-stack journal with an interactive public demo."
         },
         "contact": {
             "title": "Contact | Cezary Szal",
@@ -36,8 +36,8 @@
         "texteffect1": "A passionate",
         "texteffect2": "Full-Stack",
         "texteffect3": "Developer",
-        "message": "Armed with a strong grasp of both front-end and back-end technologies, I wield JavaScript and React with precision to construct seamless, responsive websites. My mission is to find a role where I can contribute to innovative projects, particularly in dynamic startups or forward-thinking tech firms. My academic background has endowed me with a methodical approach to problem-solving and a deep understanding of computational logic.",
-        "resumebtn": "Download Resume",
+        "message": "I build responsive web applications across the front end and back end, with a focus on React, TypeScript, APIs and data-driven features. I am looking for a development role where I can contribute to a team and keep improving reliable, user-friendly products.",
+        "resumebtn": "Ask for my CV",
         "gitbtn": "Get in Touch",
         "portfoliobtn": "View Portfolio"
     },
@@ -58,9 +58,9 @@
     "about": {
         "title": "About me",
         "subtitle": "A few words.",
-        "content1": "Born and raised in Częstochowa, Poland. I fell in love with computers and technology from the first Commodore 64. For this reason, I educated myself at the local university in the department of computer science. After a long 10-year stay in Great Britain and gaining experience in other industries, I joined the rest of my family and moved to Hanover, Germany. With major changes, I decided to take part in CareersFoundry's bootcamp and return to what I love, which is programming.",
+        "content1": "I grew up in Częstochowa, Poland, and became interested in computing through my first Commodore 64. I studied computer science at a local university. After ten years in the UK working in other industries, I moved to Hanover, Germany, to join my family. I later attended the CareerFoundry web development bootcamp and returned to programming.",
         "content2": "Besides new technologies, I am a big fan of football, tennis, and esports. Moreover, I try to spend every vacation traveling. In 2023, I completed the Caminho de Portugal, which is over 300 km of hiking through Portugal to Santiago de Compostela in Spain.",
-        "content3": "I enjoy the full spectrum of web development, but I'm particularly passionate about integrating front-end and back-end technologies to create seamless user experiences. On the front-end, I love crafting interactive and visually appealing interfaces using modern frameworks like React or Angular. This involves a lot of creative problem-solving and design thinking, which are aspects I find deeply rewarding. On the back-end, I'm intrigued by the challenge of designing robust APIs and optimizing database interactions to ensure performance and scalability. Working with databases, whether SQL or NoSQL, allows me to structure data effectively and leverage it to drive the application's functionality. What excites me the most is seeing all these components come together into a cohesive and functional application that provides real value to users."
+        "content3": "I work across front-end and back-end development, connecting responsive interfaces with APIs and data models. I build interfaces with React and Angular and enjoy the problem-solving involved in making them clear and usable. On the server side, I focus on API design and SQL or NoSQL data handling. FitJournal AI brings these interests together in a deployed full-stack project with a separate public demo."
     },
     "contact": {
         "title": "Get in touch",

@@ -7,8 +7,8 @@ const routes = [
   "/", "/de", "/projects", "/de/projects", "/about", "/de/about",
   "/skills", "/de/skills", "/contact", "/de/contact",
   "/impressum", "/de/impressum",
-  ...Array.from({length: 7}, (_, index) => `/projects/${index + 1}`),
-  ...Array.from({length: 7}, (_, index) => `/de/projects/${index + 1}`),
+  ...Array.from({length: 8}, (_, index) => `/projects/${index + 1}`),
+  ...Array.from({length: 8}, (_, index) => `/de/projects/${index + 1}`),
   "/projects/3/casestudy", "/de/projects/3/casestudy",
 ];
 const issues = [];
@@ -98,6 +98,9 @@ async function visit(page, route) {
     const menuClosed = await page.$eval('button[aria-controls="primary-navigation"]', (element) => element.getAttribute("aria-expanded"));
     if (!menuFocusVisible || menuOpen !== "true" || menuClosed !== "false") issues.push({kind: "mobile-menu", menuFocusVisible, menuOpen, menuClosed});
 
+    const firstCardLabel = await page.$eval('.flip-card-front', (element) => element.getAttribute('aria-label'));
+    if (!firstCardLabel?.includes('FitJournal AI')) issues.push({kind: "featured-project-order", firstCardLabel});
+
     const card = await page.$('button[aria-label^="Details für QuickShop"]');
     await card.focus();
     await page.keyboard.press("Enter");
@@ -120,6 +123,27 @@ async function visit(page, route) {
     await visit(page, "/de/projects/6");
     const detailDemoCount = await page.evaluate(() => [...document.querySelectorAll("h3")].filter((element) => element.textContent.trim() === "Demo").length);
     if (chatDemoCount || detailDemoCount) issues.push({kind: "missing-demo", chatDemoCount, detailDemoCount});
+
+    for (const [route, destination] of [["/", "/contact"], ["/de", "/de/contact"], ["/about", "/contact"], ["/de/about", "/de/contact"]]) {
+      await cdp.send("Network.clearBrowserCookies");
+      await visit(page, route);
+      const cvLinks = await page.evaluate(() => [...document.querySelectorAll('main a')].filter((link) => /CV|Lebenslauf/.test(link.textContent || '')).map((link) => link.getAttribute('href')));
+      if (cvLinks.length !== 1 || cvLinks[0] !== destination) issues.push({kind: "cv-fallback", route, cvLinks, destination});
+    }
+
+    for (const id of [1, 2, 4, 5, 6, 7]) {
+      await visit(page, `/projects/${id}`);
+      const links = await page.evaluate(() => [...document.querySelectorAll("main a[href^='http']")].map((link) => link.getAttribute("href")));
+      if (links.some((href) => href?.includes("herokuapp.com") || href?.includes("quickshop-frontend-vite.vercel.app") || href?.includes("github.com/cezarszl/Meet-App") || href?.includes("github.com/cezarszl/chatapp") || href?.includes("github.com/cezarszl/MovieScope-client-Angular") || href?.includes("cezarszl.github.io"))) issues.push({kind: "unavailable-project-link", id, links});
+    }
+    await visit(page, "/de/projects/8");
+    const fitJournal = await page.evaluate(() => ({
+      demo: !!document.querySelector('main a[href="https://fitjournal-ai.vercel.app/demo"]'),
+      source: !!document.querySelector('main a[href="https://github.com/cezarszl/fitjournal-ai"]'),
+      graphic: !!document.querySelector('main img[alt="Projektgrafik zu FitJournal AI"]'),
+      privacy: document.querySelector("main")?.textContent?.includes("fiktive Daten"),
+    }));
+    if (Object.values(fitJournal).some((value) => !value)) issues.push({kind: "fitjournal-detail", fitJournal});
 
     await visit(page, "/de/projects/3");
     await page.focus('button[aria-label="Zu Englisch wechseln"]');

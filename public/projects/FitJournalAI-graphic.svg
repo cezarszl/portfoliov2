@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">FitJournal AI project graphic</title>
+  <desc id="desc">Illustrative project graphic with a journal, activity line and nutrition chart. This is not an application screenshot.</desc>
+  <rect width="1200" height="900" fill="#101010"/>
+  <rect x="80" y="80" width="1040" height="740" rx="34" fill="#191919" stroke="#55e6a5" stroke-width="5"/>
+  <circle cx="600" cy="170" r="35" fill="#55e6a5"/>
+  <path d="M580 170h40m-20-20v40" stroke="#101010" stroke-width="9" stroke-linecap="round"/>
+  <text x="600" y="255" text-anchor="middle" fill="#f5f5f5" font-family="Arial,sans-serif" font-size="58" font-weight="700">FitJournal AI</text>
+  <text x="600" y="315" text-anchor="middle" fill="#cccccc" font-family="Arial,sans-serif" font-size="27">Nutrition · Activity · Progress</text>
+  <path d="M340 640L440 580L530 605L620 475L710 505L860 380" fill="none" stroke="#55e6a5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M340 700H860" stroke="#777" stroke-width="3"/>
+  <circle cx="440" cy="580" r="15" fill="#55e6a5"/><circle cx="620" cy="475" r="15" fill="#55e6a5"/><circle cx="860" cy="380" r="15" fill="#55e6a5"/>
+  <text x="600" y="760" text-anchor="middle" fill="#a8a8a8" font-family="Arial,sans-serif" font-size="24">Illustrative project graphic</text>
+</svg>

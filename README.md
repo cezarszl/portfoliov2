@@ -27,6 +27,7 @@ Run lint, type-check, and build separately: Next.js 16 does not run ESLint durin
 - `app/[locale]/components/ProjectsSection.tsx` and `SkillsSection.tsx` render reusable section content for their routes and the home page.
 - `app/[locale]/components/PageShell.tsx` is the small client boundary that preserves mobile-menu spacing. Interactive cards, carousels, particles, text animation, image zoom, language controls, and navigation remain client components or client library boundaries.
 - `app/[locale]/lib/projects-data.ts` holds typed project content and locale-specific description selection. `locales/` holds the existing translation JSON files.
+- FitJournal AI is the first displayed project with stable ID 8; existing IDs 1–7 and URLs are unchanged. Edit its bilingual summary, metadata, detail sections, and links in `projects-data.ts`. Empty demo or source links are intentionally hidden. Its SVG is an explicitly illustrative graphic; see `docs/PORTFOLIO_CONTENT_TODO.md` for owner decisions and unavailable links.
 - `proxy.ts` uses `next-i18n-router` to preserve the existing English and German URL scheme.
 - `public/` contains the images and skill icons. Fonts are bundled locally under `app/[locale]/lib/font-files/`.
 
@@ -36,11 +37,11 @@ The translation provider supplies client widgets; Server Components use `initTra
 
 Install Google Chrome or Chromium and set `CHROME_PATH` if it is not at `/usr/bin/google-chrome`. Build and start the production server in one terminal, then run `npm run test:browser` in another. Set `PORTFOLIO_BASE_URL` when the server is not at `http://127.0.0.1:3107`.
 
-The suite checks 28 routes at 320, 375, 400, 768, 1024, and 1440 pixels (168 combinations), plus navigation, locale switching, project-card keyboard behavior, image zoom, animations, reduced motion, missing demo links, invalid-route 404s, contact-form rendering, console errors, and failed local requests. It does **not** submit the contact form.
+The suite checks 30 routes at 320, 375, 400, 768, 1024, and 1440 pixels (180 combinations), plus navigation, locale switching, project-card keyboard behavior, image zoom, animations, reduced motion, missing demo links, invalid-route 404s, contact-form rendering, console errors, and failed local requests. It does **not** submit the contact form.
 
 With `SITE_URL` set to the same origin used at build time, `npm run test:seo` checks route titles and descriptions, canonicals, language alternates, social tags, primary headings, JSON-LD, the sitemap, robots, and invalid-route indexing behavior against the running production server.
 
-For visual snapshots and initial JavaScript transfer measurements, run `npm run capture:screenshots -- /tmp/portfolio-capture` while the production server is running. It uses fixed viewports, device scale factor 1, loaded fonts, and reduced motion. The output directory contains five screenshots and `metrics.json`. The transfer figures count Chrome's encoded bytes for initial local `/_next/static/` script responses; they are route-specific measurements, not total application bundle size.
+For visual snapshots and initial JavaScript transfer measurements, run `npm run capture:screenshots -- /tmp/portfolio-capture` while the production server is running. It uses fixed viewports, device scale factor 1, loaded fonts, and reduced motion. The output directory contains eight screenshots, including FitJournal mobile and desktop details, and `metrics.json`. The transfer figures count Chrome's encoded bytes for initial local `/_next/static/` script responses; they are route-specific measurements, not total application bundle size.
 
 For Lighthouse lab audits, use **Node.js 22.19+** and run `npm run audit:performance -- /tmp/portfolio-performance` against the same production server. The script runs three mobile or desktop samples for each configured English/German Home and Projects case, saves each Lighthouse JSON report, and writes median metrics to `summary.json`. `LIGHTHOUSE_RUNS` changes the sample count; `PERF_CASES=projects-en-mobile` selects a configured case for a focused check. Keep Chrome, network conditions, and server image-cache state comparable when comparing results. Lighthouse's simulated lab scores and TBT are not real-user Core Web Vitals data; this project has no field INP dataset.
 

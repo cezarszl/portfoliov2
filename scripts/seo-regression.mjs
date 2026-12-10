@@ -4,7 +4,7 @@ const base = process.env.PORTFOLIO_BASE_URL || "http://127.0.0.1:3107";
 const origin = process.env.SITE_URL;
 if (!origin) throw new Error("Set SITE_URL to the origin used for the production build.");
 
-const paths = ["/", "/about", "/skills", "/projects", "/contact", ...Array.from({ length: 7 }, (_, index) => `/projects/${index + 1}`), "/projects/3/casestudy"];
+const paths = ["/", "/about", "/skills", "/projects", "/contact", ...Array.from({ length: 8 }, (_, index) => `/projects/${index + 1}`), "/projects/3/casestudy"];
 const routePairs = paths.flatMap((path) => [path, `/de${path === "/" ? "" : path}`]);
 const issues = [];
 const metadataByRoute = new Map();
@@ -59,6 +59,10 @@ try {
     const english = metadataByRoute.get(path);
     const german = metadataByRoute.get(`/de${path === "/" ? "" : path}`);
     if (english.title === german.title && english.description === german.description) issues.push({ kind: "unlocalized-metadata", path });
+  }
+  for (const route of ["/projects/8", "/de/projects/8"]) {
+    const data = metadataByRoute.get(route);
+    if (!data.title.includes("FitJournal AI") || !data.description.includes("FitJournal AI") || !data.socialImage?.endsWith("FitJournalAI-social.png") || !data.jsonLd.some((entry) => entry.codeRepository === "https://github.com/cezarszl/fitjournal-ai")) issues.push({ kind: "fitjournal-metadata", route, data });
   }
 
   const sitemapResponse = await fetch(base + "/sitemap.xml");

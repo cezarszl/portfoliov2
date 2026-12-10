@@ -14,6 +14,9 @@ fs.mkdirSync(output, {recursive: true});
     {name: 'home-mobile', route: '/de', width: 320},
     {name: 'about-mobile', route: '/de/about', width: 375},
     {name: 'projects-desktop', route: '/de/projects', width: 1440},
+    {name: 'projects-mobile', route: '/de/projects', width: 320},
+    {name: 'fitjournal-detail-mobile', route: '/de/projects/8', width: 375},
+    {name: 'fitjournal-detail-desktop', route: '/de/projects/8', width: 1440},
     {name: 'project-detail-desktop', route: '/de/projects/3', width: 1440},
     {name: 'legal-mobile', route: '/de/impressum', width: 375},
   ]) {
