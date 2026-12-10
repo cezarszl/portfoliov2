@@ -14,7 +14,7 @@
         },
         "projects": {
             "title": "Projekte | Cezary Szal",
-            "description": "Entdecken Sie Cezary Szals Web- und Mobilprojekte mit Technologien, Screenshots und Quellcode."
+            "description": "Entdecken Sie Cezary Szals Web- und Mobilprojekte, darunter FitJournal AI: ein veröffentlichtes Full-Stack-Tagebuch mit interaktiver Demo."
         },
         "contact": {
             "title": "Kontakt | Cezary Szal",
@@ -28,13 +28,16 @@
             "description": "Lesen Sie Cezary Szals MovieScope-Fallstudie über Ziele, Entwicklung, Herausforderungen und Screenshots des Projekts."
         }
     },
+    "images": {
+        "portraitAlt": "Porträt von Cezary Szal"
+    },
     "home": {
         "welcome": "Hey, ich bin Cezary 👋",
         "texteffect1": "Leidenschaftlicher",
         "texteffect2": "Full-Stack",
         "texteffect3": "Entwickler",
-        "message": "Ausgestattet mit einem starken Verständnis für Front-End- und Back-End-Technologien, ich nutze JavaScript und React mit Präzision, um nahtlose, reaktionsfähige Websites zu erstellen. Mein Ziel ist es, eine Rolle zu finden, in der ich zu innovativen Projekten beitragen kann, insbesondere in dynamischen Startups oder fortschrittlichen Technologieunternehmen. Mein akademischer Hintergrund hat mir einen methodischen Ansatz zur Problemlösung und ein tiefes Verständnis der Berechnungslogik verliehen.",
-        "resumebtn": "Lebenslauf herunterladen",
+        "message": "Ich entwickle responsive Webanwendungen für Frontend und Backend, besonders mit React, TypeScript, APIs und datenbasierten Funktionen. Ich suche eine Entwicklungsrolle, in der ich im Team zu zuverlässigen und benutzerfreundlichen Produkten beitragen kann.",
+        "resumebtn": "Lebenslauf anfragen",
         "gitbtn": "Kontakt aufnehmen",
         "portfoliobtn": "Portfolio ansehen"
 },
@@ -56,9 +59,9 @@
      "about": {
         "title": "Über mich",
         "subtitle": "Ein paar Worte.",
-        "content1": "Geboren und aufgewachsen in Częstochowa, Polen. Ich habe mich von meinem ersten Commodore 64 an in Computer und Technologie verliebt. Aus diesem Grund habe ich mich an der örtlichen Universität im Fachbereich Informatik weitergebildet. Nach einem langen 10-jährigen Aufenthalt in Großbritannien und gesammelten Erfahrungen in anderen Branchen, beschloss ich zu dem Rest meiner Familie nach Hannover umzuziehen. Nach großen Veränderungen entschied ich mich am Bootcamp von CareersFoundry teilzunehmen und zu meiner Leidenschaft zurückzukehren, der Programmierung.",
-        "content2": "Neben neuen Technologien bin ich ein großer Fan von Fußball, Tennis und Esports. Außerdem versuche ich, jeden Urlaub mit Reisen zu verbringen. Im Jahr 2023 habe ich den Caminho de Portugal abgeschlossen, was bedutet, über 300 km Wandern durch Portugal und Spanien ",
-        "content3": "Ich genieße das gesamte Spektrum der Webentwicklung, aber besonders leidenschaftlich bin ich bei der Integration von Front-End- und Back-End-Technologien, um nahtlose Benutzererfahrungen zu schaffen. Im Front-End liebe ich es, interaktive und visuell ansprechende Schnittstellen mit modernen Frameworks wie React oder Angular zu gestalten. Dies erfordert viel kreatives Problemlösen und Design-Denken. Aspekte, die ich als besonders lohnend empfinde. Im Back-End fasziniert mich die Herausforderung, robuste APIs zu entwerfen und Datenbankinteraktionen zu optimieren, um Leistung und Skalierbarkeit zu gewährleisten. Die Arbeit mit Datenbanken, egal ob SQL oder NoSQL, ermöglicht es mir, Daten effektiv zu strukturieren und sie zu nutzen, um die Funktionalität der Anwendung voranzutreiben. Was mich am meisten begeistert, ist zu sehen, wie all diese Komponenten zu einer kohärenten und funktionsfähigen Anwendung zusammenkommen, die den Benutzern echten Mehrwert bietet."
+        "content1": "Ich bin in Częstochowa, Polen, aufgewachsen. Mein erster Commodore 64 weckte mein Interesse an Computern. Ich studierte Informatik an einer örtlichen Universität. Nach zehn Jahren in Großbritannien und beruflicher Erfahrung in anderen Branchen zog ich zu meiner Familie nach Hannover. Später nahm ich am Webentwicklungs-Bootcamp von CareerFoundry teil und kehrte zur Programmierung zurück.",
+        "content2": "Neben neuen Technologien bin ich ein großer Fan von Fußball, Tennis und Esports. Außerdem versuche ich, jeden Urlaub mit Reisen zu verbringen. Im Jahr 2023 habe ich den Caminho de Portugal abgeschlossen, eine Wanderung über 300 km durch Portugal und Spanien bis nach Santiago de Compostela.",
+        "content3": "Ich arbeite sowohl im Frontend als auch im Backend und verbinde responsive Oberflächen mit APIs und Datenmodellen. Mit React und Angular entwickle ich verständliche, gut nutzbare Oberflächen. Auf der Serverseite beschäftige ich mich mit API-Design und der Verarbeitung von SQL- und NoSQL-Daten. FitJournal AI vereint diese Interessen in einem veröffentlichten Full-Stack-Projekt mit separater öffentlicher Demo."
     },
     "contact": {
         "title": "In Kontakt treten",
@@ -99,6 +102,7 @@
         "legalNotice": "Impressum"
     },
     "casestudy": {
+        "logoAlt": "MovieScope-Logo",
         "title": "MovieScope Fallstudie",
         "overview": "Überblick",
         "overview_content": "MovieScope ist eine App, die mit ReactJS entwickelt wurde und vorhandenen Server-Code (einschließlich einer REST-API und Datenbank) nutzt. Benutzer können ein Konto registrieren, sich anmelden und Informationen zu einer Vielzahl von Filmen abrufen. Zusätzlich ermöglicht die App den Benutzern, ihre persönlichen Daten zu aktualisieren und eine Liste ihrer Lieblingsfilme zu erstellen.",

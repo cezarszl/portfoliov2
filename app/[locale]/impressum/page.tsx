@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const Impressum = () => {
   return (
-    <div className="impressum">
+    <main className="impressum">
       <h1>Impressum</h1>
       <p>Angaben gemäß § 5 TMG</p>
       <p>
@@ -104,7 +104,7 @@ const Impressum = () => {
       <br />
       Website Impressum von{" "}
       <a href="https://www.impressum-generator.de">impressum-generator.de</a>
-    </div>
+    </main>
   );
 };
 

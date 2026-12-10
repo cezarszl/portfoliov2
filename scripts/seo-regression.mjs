@@ -4,7 +4,7 @@ const base = process.env.PORTFOLIO_BASE_URL || "http://127.0.0.1:3107";
 const origin = process.env.SITE_URL;
 if (!origin) throw new Error("Set SITE_URL to the origin used for the production build.");
 
-const paths = ["/", "/about", "/skills", "/projects", "/contact", ...Array.from({ length: 7 }, (_, index) => `/projects/${index + 1}`), "/projects/3/casestudy"];
+const paths = ["/", "/about", "/skills", "/projects", "/contact", ...Array.from({ length: 8 }, (_, index) => `/projects/${index + 1}`), "/projects/3/casestudy"];
 const routePairs = paths.flatMap((path) => [path, `/de${path === "/" ? "" : path}`]);
 const issues = [];
 const metadataByRoute = new Map();
@@ -30,10 +30,17 @@ try {
       title: document.title,
       description: document.querySelector('meta[name="description"]')?.getAttribute("content"),
       canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+      googleVerification: document.querySelector('meta[name="google-site-verification"]')?.getAttribute("content"),
       languages: Object.fromEntries([...document.querySelectorAll('link[rel="alternate"][hreflang]')].map((link) => [link.getAttribute("hreflang"), link.getAttribute("href")])),
       openGraph: document.querySelector('meta[property="og:url"]')?.getAttribute("content"),
+      openGraphTitle: document.querySelector('meta[property="og:title"]')?.getAttribute("content"),
+      openGraphDescription: document.querySelector('meta[property="og:description"]')?.getAttribute("content"),
       socialImage: document.querySelector('meta[property="og:image"]')?.getAttribute("content"),
       twitterCard: document.querySelector('meta[name="twitter:card"]')?.getAttribute("content"),
+      twitterTitle: document.querySelector('meta[name="twitter:title"]')?.getAttribute("content"),
+      twitterDescription: document.querySelector('meta[name="twitter:description"]')?.getAttribute("content"),
+      twitterImage: document.querySelector('meta[name="twitter:image"]')?.getAttribute("content"),
+      icon: document.querySelector('link[rel="icon"]')?.getAttribute("href"),
       headings: document.querySelectorAll("h1").length,
       jsonLd: [...document.querySelectorAll('script[type="application/ld+json"]')].map((script) => JSON.parse(script.textContent)),
     }));
@@ -43,7 +50,7 @@ try {
     const canonical = expected(isLegal ? "/de/impressum" : route);
     const languages = isLegal ? {} : { en: expected(path), de: expected(`/de${path === "/" ? "" : path}`), "x-default": expected(path) };
     const sameUrl = (actual, wanted) => actual && new URL(actual).origin === new URL(wanted).origin && new URL(actual).pathname === new URL(wanted).pathname;
-    if (response.status() !== 200 || !data.title || !data.description || !sameUrl(data.canonical, canonical) || !sameUrl(data.openGraph, canonical) || !data.socialImage?.startsWith(origin) || !data.twitterCard || data.headings !== 1 || Object.entries(languages).some(([lang, url]) => !sameUrl(data.languages[lang], url)) || Object.keys(data.languages).length !== Object.keys(languages).length) {
+    if (response.status() !== 200 || !data.title || !data.description || !sameUrl(data.canonical, canonical) || !sameUrl(data.openGraph, canonical) || data.googleVerification !== "mudaVsZk6kY7NrTjtVS10E26Fm1fVgn4iVYhqI6kjsU" || data.openGraphTitle !== data.title || data.openGraphDescription !== data.description || !data.socialImage?.startsWith(origin) || !data.twitterCard || data.twitterTitle !== data.title || data.twitterDescription !== data.description || !data.twitterImage?.startsWith(origin) || !data.icon || data.headings !== 1 || Object.entries(languages).some(([lang, url]) => !sameUrl(data.languages[lang], url)) || Object.keys(data.languages).length !== Object.keys(languages).length) {
       issues.push({ route, status: response.status(), ...data, expectedCanonical: canonical, expectedLanguages: languages });
     }
     if ((route === "/" || route === "/de" || /^\/(de\/)?projects\/\d+$/.test(route)) && !data.jsonLd.length) issues.push({ route, kind: "missing-json-ld" });
@@ -52,6 +59,10 @@ try {
     const english = metadataByRoute.get(path);
     const german = metadataByRoute.get(`/de${path === "/" ? "" : path}`);
     if (english.title === german.title && english.description === german.description) issues.push({ kind: "unlocalized-metadata", path });
+  }
+  for (const route of ["/projects/8", "/de/projects/8"]) {
+    const data = metadataByRoute.get(route);
+    if (!data.title.includes("FitJournal AI") || !data.description.includes("FitJournal AI") || !data.socialImage?.endsWith("FitJournalAI-social.png") || !data.jsonLd.some((entry) => entry.codeRepository === "https://github.com/cezarszl/fitjournal-ai")) issues.push({ kind: "fitjournal-metadata", route, data });
   }
 
   const sitemapResponse = await fetch(base + "/sitemap.xml");

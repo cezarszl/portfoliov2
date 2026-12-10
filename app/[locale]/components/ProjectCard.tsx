@@ -39,6 +39,7 @@ export default function ProjectCard({
   const reducedMotion = useReducedMotion();
   const { t } = useTranslation();
   const demo = validExternalLink(demoLink);
+  const source = validExternalLink(gitHubLink);
 
   function handleFlip() {
     if (isAnimating) return;
@@ -108,13 +109,13 @@ export default function ProjectCard({
                 {t("projectcard.casestudy")}
               </Link>
             )}
-            <Link
-              href={gitHubLink}
+            {source && <Link
+              href={source}
               tabIndex={isFlipped ? 0 : -1}
               className="flex items-center no-underline hover:underline text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#55e6a5]"
             >
               {t("projectcard.github")}
-            </Link>
+            </Link>}
             {demo && (
               <Link
                 href={demo}
