@@ -1,17 +1,20 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 
-// Define the context's type
 interface INavbarContext {
   isOpened: boolean;
   setIsOpened: (open: boolean) => void;
 }
 
-// Create a context with a default value
-export const NavbarContext = React.createContext<INavbarContext>({
-  isOpened: false,
-  setIsOpened: () => {},
-});
+const NavbarContext = React.createContext<INavbarContext | null>(null);
 
-// Export a custom hook for your Navbar context
-export const useNavbarContext = () => React.useContext(NavbarContext);
+export function NavbarProvider({ children }: { children: React.ReactNode }) {
+  const [isOpened, setIsOpened] = useState(false);
+  return <NavbarContext.Provider value={{ isOpened, setIsOpened }}>{children}</NavbarContext.Provider>;
+}
+
+export function useNavbarContext() {
+  const context = React.useContext(NavbarContext);
+  if (!context) throw new Error("NavbarProvider is required");
+  return context;
+}

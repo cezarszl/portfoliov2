@@ -1,4 +1,23 @@
-export const ProjectsData = [
+import type { Locale } from "./locale-path";
+
+export interface Project {
+  id: number;
+  title: string;
+  description_en: string;
+  description_de: string;
+  cardImage: string;
+  technologies: string;
+  gitHubLink: string;
+  demoLink: string;
+  imagePath1: string;
+  imagePath2: string;
+}
+
+export function projectDescription(project: Project, locale: Locale): string {
+  return locale === "de" ? project.description_de : project.description_en;
+}
+
+export const ProjectsData: Project[] = [
   {
     id: 1,
     title: "QuickShop (React)",
@@ -73,18 +92,6 @@ export const ProjectsData = [
     imagePath1: "/projects/project_details/chatapp1.webp",
     imagePath2: "/projects/project_details/chatapp2.webp",
   },
-  // {
-  //   id: 5,
-  //   title: "Pokedex",
-  //   description_en: "This is a small web application that displays data from the Pokémon universe. Users can view details about different Pokémon through a simple interface that utilizes HTML, CSS, and JavaScript.",
-  //   description_de: "Dies ist eine kleine Webanwendung, die Daten aus dem Pokémon-Universum anzeigt. Benutzer können Details über verschiedene Pokémon über eine einfache Schnittstelle einsehen, die HTML, CSS und JavaScript verwendet.",
-  //   cardImage: "/projects/Pokedex.webp",
-  //   technologies: "jQuery, Bootsrap, Vanilla JS",
-  //   gitHubLink: "https://github.com/cezarszl/Pokedex-Simple-JS-App",
-  //   demoLink: "https://cezarszl.github.io/Pokedex-Simple-JS-App/",
-  //   imagePath1: "/projects/project_details/pokedex1.webp",
-  //   imagePath2: "/projects/project_details/pokedex2.webp",
-  // },
   {
     id: 7,
     title: "MovieScope Client (Angular)",

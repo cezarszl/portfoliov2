@@ -1,20 +1,28 @@
-"use client";
 import ContactForm from "../components/ContactForm";
-import { useNavbarContext } from "../lib/navbarcontext";
-import { useTranslation } from "react-i18next";
+import PageShell from "../components/PageShell";
+import { isLocale } from "../lib/locale-path";
+import { notFound } from "next/navigation";
+import Script from "next/script";
+import initTranslations from "@/app/i18n";
+import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo";
 
-const Contact = () => {
-  const { isOpened } = useNavbarContext();
-  const { t } = useTranslation();
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { t } = await initTranslations(locale, ["translation"]);
+  return pageMetadata({ locale, path: "/contact", title: t("seo.contact.title"), description: t("seo.contact.description") });
+}
+
+const Contact = async ({ params }: { params: Promise<{ locale: string }> }) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { t } = await initTranslations(locale, ["translation"]);
 
   return (
-    <main
-      className={`flex lg:w-[900px] min-h-min text-center justify-center flex-col mx-auto my-32  ${
-        isOpened ? "mt-48" : ""
-      }`}
-    >
+    <PageShell className="mx-auto my-32">
       <div className="flex items-center justify-center min-h-96">
-        <ContactForm />
+        <ContactForm locale={locale} />
       </div>
 
       <p className="pt-16 text-xl font-normal min-h-8">
@@ -22,7 +30,8 @@ const Contact = () => {
       </p>
       <p className="text-xl font-normal min-h-8">{t("contact.content2")}</p>
       <p className="text-xl font-normal min-h-8">{t("contact.content3")}</p>
-    </main>
+      <Script src="https://web3forms.com/client/script.js" async defer />
+    </PageShell>
   );
 };
 

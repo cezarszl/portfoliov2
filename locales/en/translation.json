@@ -1,4 +1,33 @@
 {
+    "seo": {
+        "home": {
+            "title": "Cezary Szal | Full-Stack Developer",
+            "description": "Explore Cezary Szal's web development portfolio, projects, skills, and contact information."
+        },
+        "about": {
+            "title": "About Cezary Szal | Full-Stack Developer",
+            "description": "Learn about Cezary Szal's background and approach to front-end and back-end web development."
+        },
+        "skills": {
+            "title": "Skills & Technologies | Cezary Szal",
+            "description": "Explore the web development skills and technologies featured in Cezary Szal's portfolio."
+        },
+        "projects": {
+            "title": "Projects | Cezary Szal",
+            "description": "Browse Cezary Szal's web and mobile development projects, technologies, screenshots, and source code."
+        },
+        "contact": {
+            "title": "Contact | Cezary Szal",
+            "description": "Contact Cezary Szal about web development opportunities and inquiries."
+        },
+        "legal": {
+            "title": "Legal Notice | Cezary Szal",
+            "description": "Legal notice and contact information for Cezary Szal's portfolio."
+        },
+        "caseStudy": {
+            "description": "Read Cezary Szal's MovieScope case study, covering the project's purpose, development, challenges, and screenshots."
+        }
+    },
     "home": {
         "welcome": "Hey, I'm Cezary 👋",
         "texteffect1": "A passionate",
@@ -39,21 +68,34 @@
         "content3": "Thank you for considering my portfolio.",
         "fullname": "Full name",
         "email": "Email",
-        "message": "Message"
+        "message": "Message",
+        "submit": "Submit"
     },
     "navbar": {
         "Home": "Home",
         "Projects": "Projects",
         "Skills": "Skills",
         "About": "About",
-        "Contact": "Contact"
+        "Contact": "Contact",
+        "menu": "Primary navigation",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu"
     },
     "projectcard": {
         "techstack": "Tech Stack",
         "viewdetails": "View Details",
         "casestudy": "Case Study",
         "github": "GitHub",
-        "demo": "Demo"
+        "demo": "Demo",
+        "showDetails": "Show details for {{title}}",
+        "showImage": "Show image for {{title}}"
+    },
+    "language": {
+        "english": "Switch to English",
+        "german": "Switch to German"
+    },
+    "footer": {
+        "legalNotice": "Legal notice"
     },
     "casestudy": {
         "title": "MovieScope Case Study",

@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    experimental: {
+        // Avoid Next.js 16 RSC prefetch 404s for locale rewrites.
+        // https://github.com/vercel/next.js/issues/100431
+        optimisticRouting: false,
+    },
     async headers() {
         return [
             {

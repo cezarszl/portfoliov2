@@ -1,36 +1,30 @@
-"use client";
 import { nunito } from "./lib/fonts";
 import Navbar from "./components/NavBar";
 import Footer from "./components/Footer";
-import React from "react";
-import { NavbarContext } from "./lib/navbarcontext";
+import type { ReactNode } from "react";
+import { NavbarProvider } from "./lib/navbarcontext";
 import Particle from "./components/Particle";
-import Script from "next/script";
+import type { Locale } from "./lib/locale-path";
 
 export default function ContainerLayout({
   children,
+  locale,
+  legalNotice,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
+  locale: Locale;
+  legalNotice: string;
 }>) {
-  const [isOpened, setIsOpened] = React.useState(false);
-
   return (
-    <>
-      <NavbarContext.Provider value={{ isOpened, setIsOpened }}>
+      <NavbarProvider>
         <div
           className={`min-h-screen w-full bg-cover bg-center ${nunito.className} antialiased`}
         >
           <Navbar />
           <Particle />
           {children}
-          <Footer />
-          <Script
-            src="https://web3forms.com/client/script.js"
-            async
-            defer
-          ></Script>
+          <Footer locale={locale} legalNotice={legalNotice} />
         </div>
-      </NavbarContext.Provider>
-    </>
+      </NavbarProvider>
   );
 }

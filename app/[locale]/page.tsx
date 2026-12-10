@@ -1,30 +1,39 @@
-"use client";
 import Image from "next/image";
-import { useNavbarContext } from "./lib/navbarcontext";
 import TextEffect from "./components/TextEffect";
 import { ArrowDownTrayIcon } from "@heroicons/react/24/solid";
 import { EnvelopeIcon } from "@heroicons/react/24/solid";
 import { BriefcaseIcon } from "@heroicons/react/24/solid";
-import Skills from "./skills/page";
-import Projects from "./projects/page";
-import { useTranslation } from "react-i18next";
+import SkillsSection from "./components/SkillsSection";
+import ProjectsSection from "./components/ProjectsSection";
+import PageShell from "./components/PageShell";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { isLocale, localePath } from "./lib/locale-path";
+import initTranslations from "@/app/i18n";
+import { absoluteUrl, jsonLd, seoLocalePath } from "./lib/seo";
 
-export default function Home() {
-  const { isOpened } = useNavbarContext();
-  const { t } = useTranslation();
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { t } = await initTranslations(locale, ["translation"]);
+  const homeUrl = absoluteUrl(seoLocalePath("/", locale));
   return (
-    <main
-      className={`flex lg:w-[900px] min-h-min text-center justify-center flex-col mx-4 md:mx-auto my-12 ${
-        isOpened ? "mt-48" : ""
-      }`}
-    >
+    <PageShell className="mx-4 md:mx-auto my-12">
+      {homeUrl && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Person", "@id": `${homeUrl}#person`, name: "Cezary Szal", url: homeUrl, image: absoluteUrl("/images/about.webp"), sameAs: ["https://github.com/cezarszl", "https://www.linkedin.com/in/cezary-szal/", "https://twitter.com/cezarszl"] },
+          { "@type": "WebSite", "@id": `${homeUrl}#website`, name: "Cezary Szal Portfolio", url: homeUrl, inLanguage: locale },
+        ],
+      }) }} />}
       <div className="max-w-32 lg:max-w-lg w-[200px] h-[200px] mx-auto">
         <Image
           src="/images/profile.webp"
           className="rounded-full border-4 border-gray-300 shadow-lg transform transition-all md:hover:scale-105"
           width={200}
           height={200}
-          loading="lazy"
+          sizes="(max-width: 1023px) 128px, 200px"
+          loading="eager"
           alt="Cezary's personal headshot"
         />
       </div>
@@ -46,32 +55,26 @@ export default function Home() {
           href="https://coach-courses-us.s3.amazonaws.com/exercises/723/61551/0835f576ed5066d2f35ccab4acc12a23/cezary-szal-resume--1-.pdf"
           target="_blank"
           rel="noreferrer"
-          aria-label="Download my resume"
+          className="px-[2rem] hover:bg-yellow-400 transition-all duration-200 py-[1rem] text-[18px] font-bold uppercase bg-[#55e6a5] text-black flex items-center space-x-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
         >
-          <button className="px-[2rem] hover:bg-yellow-400 transition-all duration-200 py-[1rem] text-[18px] font-bold uppercase bg-[#55e6a5] text-black flex items-center space-x-2">
-            <p>{t("home.resumebtn")}</p>
-            <ArrowDownTrayIcon className="w-[1.6rem] h-[1.7rem] text-black" />
-          </button>
+          <span>{t("home.resumebtn")}</span>
+          <ArrowDownTrayIcon className="w-[1.6rem] h-[1.7rem] text-black" aria-hidden="true" />
         </a>
-        <a href="/contact" aria-label="Get in touch" rel="noreferrer">
-          <button className="px-[2rem] hover:bg-yellow-400 transition-all duration-200 py-[1rem] text-[18px] font-bold uppercase bg-[#55e6a5] text-black flex items-center space-x-2">
-            <p>{t("home.gitbtn")}</p>
-            <EnvelopeIcon className="w-[1.6rem] h-[1.7rem] text-black" />
-          </button>
-        </a>
-        <a href="/projects" aria-label="View portfolio" rel="noreferrer">
-          <button className="px-[2rem] hover:bg-yellow-400 transition-all duration-200 py-[1rem] text-[18px] font-bold uppercase bg-[#55e6a5] text-black flex items-center space-x-2">
-            <p>{t("home.portfoliobtn")}</p>
-            <BriefcaseIcon className="w-[1.6rem] h-[1.7rem] text-black" />
-          </button>
-        </a>
+        <Link href={localePath("/contact", locale)} className="px-[2rem] hover:bg-yellow-400 transition-all duration-200 py-[1rem] text-[18px] font-bold uppercase bg-[#55e6a5] text-black flex items-center space-x-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">
+          <span>{t("home.gitbtn")}</span>
+          <EnvelopeIcon className="w-[1.6rem] h-[1.7rem] text-black" aria-hidden="true" />
+        </Link>
+        <Link href={localePath("/projects", locale)} className="px-[2rem] hover:bg-yellow-400 transition-all duration-200 py-[1rem] text-[18px] font-bold uppercase bg-[#55e6a5] text-black flex items-center space-x-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">
+          <span>{t("home.portfoliobtn")}</span>
+          <BriefcaseIcon className="w-[1.6rem] h-[1.7rem] text-black" aria-hidden="true" />
+        </Link>
       </div>
       <div className="mt-40">
-        <Skills />
+        <SkillsSection locale={locale} headingLevel={2} />
       </div>
       <div className="mt-12">
-        <Projects />
+        <ProjectsSection locale={locale} headingLevel={2} />
       </div>
-    </main>
+    </PageShell>
   );
 }
