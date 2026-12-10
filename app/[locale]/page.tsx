@@ -1,27 +1,22 @@
-"use client";
 import Image from "next/image";
-import { useNavbarContext } from "./lib/navbarcontext";
 import TextEffect from "./components/TextEffect";
 import { ArrowDownTrayIcon } from "@heroicons/react/24/solid";
 import { EnvelopeIcon } from "@heroicons/react/24/solid";
 import { BriefcaseIcon } from "@heroicons/react/24/solid";
-import Skills from "./skills/page";
-import Projects from "./projects/page";
-import { useTranslation } from "react-i18next";
+import SkillsSection from "./components/SkillsSection";
+import ProjectsSection from "./components/ProjectsSection";
+import PageShell from "./components/PageShell";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { localeFromPathname, localePath } from "./lib/locale-path";
+import { notFound } from "next/navigation";
+import { isLocale, localePath } from "./lib/locale-path";
+import initTranslations from "@/app/i18n";
 
-export default function Home() {
-  const { isOpened } = useNavbarContext();
-  const { t } = useTranslation();
-  const locale = localeFromPathname(usePathname());
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { t } = await initTranslations(locale, ["translation"]);
   return (
-    <main
-      className={`flex lg:w-[900px] min-h-min text-center justify-center flex-col mx-4 md:mx-auto my-12 ${
-        isOpened ? "mt-48" : ""
-      }`}
-    >
+    <PageShell className="mx-4 md:mx-auto my-12">
       <div className="max-w-32 lg:max-w-lg w-[200px] h-[200px] mx-auto">
         <Image
           src="/images/profile.webp"
@@ -65,11 +60,11 @@ export default function Home() {
         </Link>
       </div>
       <div className="mt-40">
-        <Skills />
+        <SkillsSection locale={locale} />
       </div>
       <div className="mt-12">
-        <Projects />
+        <ProjectsSection locale={locale} />
       </div>
-    </main>
+    </PageShell>
   );
 }

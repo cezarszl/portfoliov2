@@ -1,10 +1,10 @@
-import React from "react";
 import { RxGithubLogo } from "react-icons/rx";
 import { SiLinkedin } from "react-icons/si";
-import { useTranslation } from "react-i18next";
+import initTranslations from "@/app/i18n";
+import type { Locale } from "../lib/locale-path";
 
-const ContactForm = () => {
-  const { t } = useTranslation();
+const ContactForm = async ({ locale }: { locale: Locale }) => {
+  const { t } = await initTranslations(locale, ["translation"]);
 
   return (
     <>

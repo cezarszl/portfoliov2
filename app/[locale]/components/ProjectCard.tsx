@@ -3,10 +3,9 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { validExternalLink } from "../lib/external-link";
-import { localeFromPathname, localePath } from "../lib/locale-path";
+import { localePath, type Locale } from "../lib/locale-path";
 import { useReducedMotion } from "../lib/use-reduced-motion";
 
 interface ProjectCardProps {
@@ -17,6 +16,7 @@ interface ProjectCardProps {
   technologies: string;
   gitHubLink: string;
   demoLink: string;
+  locale: Locale;
 }
 
 export default function ProjectCard({
@@ -27,14 +27,13 @@ export default function ProjectCard({
   technologies,
   gitHubLink,
   demoLink,
+  locale,
 }: ProjectCardProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const frontButton = useRef<HTMLButtonElement>(null);
   const backButton = useRef<HTMLButtonElement>(null);
   const reducedMotion = useReducedMotion();
-  const pathname = usePathname();
-  const locale = localeFromPathname(pathname);
   const { t } = useTranslation();
   const demo = validExternalLink(demoLink);
 

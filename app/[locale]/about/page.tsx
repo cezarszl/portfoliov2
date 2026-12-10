@@ -1,19 +1,16 @@
-"use client";
-
 import Image from "next/image";
-import { useNavbarContext } from "../lib/navbarcontext";
 import { ArrowDownTrayIcon } from "@heroicons/react/24/solid";
-import { useTranslation } from "react-i18next";
+import { notFound } from "next/navigation";
+import initTranslations from "@/app/i18n";
+import { isLocale } from "../lib/locale-path";
+import PageShell from "../components/PageShell";
 
-const About = () => {
-  const { isOpened } = useNavbarContext();
-  const { t } = useTranslation();
+const About = async ({ params }: { params: Promise<{ locale: string }> }) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { t } = await initTranslations(locale, ["translation"]);
   return (
-    <main
-      className={`flex lg:w-[900px] min-h-min text-center justify-center flex-col mx-4 md:mx-auto my-32 ${
-        isOpened ? "mt-48" : ""
-      }`}
-    >
+    <PageShell className="mx-4 md:mx-auto my-32">
       <div className="text-center">
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
           {t("about.title")}
@@ -66,7 +63,7 @@ const About = () => {
           {t("about.content3")}
         </p>
       </div>
-    </main>
+    </PageShell>
   );
 };
 

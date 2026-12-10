@@ -1,37 +1,29 @@
-"use client";
-import { use } from "react";
 import Image from "next/image";
-import { ProjectsData } from "../../lib/projects-data";
+import { ProjectsData, projectDescription } from "../../lib/projects-data";
 import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
-import { useNavbarContext } from "../../lib/navbarcontext";
-import { useTranslation } from "react-i18next";
 import { validExternalLink } from "../../lib/external-link";
+import { isLocale } from "../../lib/locale-path";
+import PageShell from "../../components/PageShell";
+import initTranslations from "@/app/i18n";
+import { notFound } from "next/navigation";
 
-export default function Page({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params);
-  const { isOpened } = useNavbarContext();
-  const projectId = parseInt(id, 10);
+export default async function Page({ params }: { params: Promise<{ id: string; locale: string }> }) {
+  const { id, locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const projectId = Number(id);
   const project = ProjectsData.find((project) => project.id === projectId);
-  const { t, i18n } = useTranslation();
-  const currentLanguage = i18n.language;
-
-  if (!project) {
-    return <div>Project not found</div>;
-  }
+  if (!project) notFound();
+  const { t } = await initTranslations(locale, ["translation"]);
 
   return (
-    <main
-      className={`flex lg:w-[900px] min-h-min text-center justify-center flex-col mx-auto my-32 ${
-        isOpened ? "mt-48" : ""
-      }`}
-    >
+    <PageShell className="mx-auto my-32">
       <div>
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold">
           {project.title}
         </h1>
         <p className="text-justify text-base md:text-lg lg:text-xl my-10">
-          {project[`description_${currentLanguage}` as keyof typeof project]}
+          {projectDescription(project, locale)}
         </p>
         <div className="my-16">
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold">
@@ -87,6 +79,6 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
           </a>
         </div>
       </div>
-    </main>
+    </PageShell>
   );
 }

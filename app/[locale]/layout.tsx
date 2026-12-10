@@ -7,6 +7,7 @@ import ContainerLayout from "./containerLayout";
 import initTranslations from "@/app/i18n";
 import i18nConfig from "@/app/i18nConfig";
 import TranslationProvider from "@/app/[locale]/components/TranslationProvider";
+import { isLocale } from "./lib/locale-path";
 
 const i18nNamespaces = ["translation"];
 
@@ -27,8 +28,8 @@ export default async function Layout({
   params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params;
-  if (!i18nConfig.locales.includes(locale)) notFound();
-  const { resources } = await initTranslations(locale, i18nNamespaces);
+  if (!isLocale(locale)) notFound();
+  const { resources, t } = await initTranslations(locale, i18nNamespaces);
 
   return (
     <html lang={locale}>
@@ -40,7 +41,7 @@ export default async function Layout({
           resources={resources}
           namespaces={i18nNamespaces}
         >
-          <ContainerLayout>{children}</ContainerLayout>
+          <ContainerLayout locale={locale} legalNotice={t("footer.legalNotice")}>{children}</ContainerLayout>
         </TranslationProvider>
       </body>
     </html>

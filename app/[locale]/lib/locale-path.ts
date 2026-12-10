@@ -1,21 +1,23 @@
-import i18nConfig from "@/app/i18nConfig";
+export type Locale = "en" | "de";
 
-export type Locale = (typeof i18nConfig.locales)[number];
+export function isLocale(value: string): value is Locale {
+  return value === "en" || value === "de";
+}
 
 export function localeFromPathname(pathname: string): Locale {
   const firstSegment = pathname.split("/")[1];
-  return i18nConfig.locales.includes(firstSegment)
+  return isLocale(firstSegment)
     ? firstSegment
-    : i18nConfig.defaultLocale;
+    : "en";
 }
 
 export function stripLocale(pathname: string): string {
   const firstSegment = pathname.split("/")[1];
-  if (!i18nConfig.locales.includes(firstSegment)) return pathname || "/";
+  if (!isLocale(firstSegment)) return pathname || "/";
   return pathname.slice(firstSegment.length + 1) || "/";
 }
 
 export function localePath(pathname: string, locale: Locale): string {
   const path = stripLocale(pathname);
-  return locale === i18nConfig.defaultLocale ? path : `/${locale}${path}`;
+  return locale === "en" ? path : `/${locale}${path}`;
 }

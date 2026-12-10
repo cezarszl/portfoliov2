@@ -1,3 +1,5 @@
+"use client";
+
 import { TypeAnimation } from "react-type-animation";
 import { useReducedMotion } from "../lib/use-reduced-motion";
 

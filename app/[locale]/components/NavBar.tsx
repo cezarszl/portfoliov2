@@ -3,7 +3,6 @@ import Link from "next/link";
 import { NavLinks } from "../lib/constants";
 import { usePathname } from "next/navigation";
 import { roboto_mono } from "../lib/fonts";
-import { useState } from "react";
 import { useNavbarContext } from "../lib/navbarcontext";
 import { localeFromPathname, localePath, stripLocale } from "../lib/locale-path";
 import { useTranslation } from "react-i18next";
@@ -13,15 +12,8 @@ const Navbar = () => {
   const path = usePathname();
   const locale = localeFromPathname(path);
   const routePath = stripLocale(path);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { setIsOpened } = useNavbarContext();
+  const { isOpened, setIsOpened } = useNavbarContext();
   const { t } = useTranslation();
-
-  const toggleMenu = () => {
-    const newIsMenuOpen = !isMenuOpen;
-    setIsMenuOpen(newIsMenuOpen);
-    setIsOpened(newIsMenuOpen);
-  };
 
   return (
     <>
@@ -31,9 +23,9 @@ const Navbar = () => {
         <button
           type="button"
           className="text-white lg:hidden z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55e6a5]"
-          onClick={toggleMenu}
-          aria-label={t(isMenuOpen ? "navbar.closeMenu" : "navbar.openMenu")}
-          aria-expanded={isMenuOpen}
+          onClick={() => setIsOpened(!isOpened)}
+          aria-label={t(isOpened ? "navbar.closeMenu" : "navbar.openMenu")}
+          aria-expanded={isOpened}
           aria-controls="primary-navigation"
         >
           <svg
@@ -43,7 +35,7 @@ const Navbar = () => {
             className="w-8 h-8"
             aria-hidden="true"
           >
-            {isMenuOpen ? (
+            {isOpened ? (
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -67,7 +59,7 @@ const Navbar = () => {
           className={`${
             roboto_mono.className
           } absolute z-10 lg:relative top-0 lg:top-auto left-0 lg:left-auto lg:right-auto bg-custom-body lg:bg-transparent p-8 lg:p-0 transform lg:mt-0 mt-12 ${
-            isMenuOpen ? "translate-x-0 visible" : "-translate-x-full invisible lg:visible lg:translate-x-0"
+            isOpened ? "translate-x-0 visible" : "-translate-x-full invisible lg:visible lg:translate-x-0"
           } transition-transform duration-300 ease-in-out lg:flex lg:flex-row`}
         >
           {NavLinks.map((nav) => {
@@ -80,7 +72,6 @@ const Navbar = () => {
                 key={nav.name}
                 href={localePath(nav.link, locale)}
                 onClick={() => {
-                  setIsMenuOpen(false);
                   setIsOpened(false);
                 }}
                 aria-current={active ? "page" : undefined}

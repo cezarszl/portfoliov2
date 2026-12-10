@@ -1,20 +1,18 @@
-"use client";
-import { useNavbarContext } from "../../../lib/navbarcontext";
 import Image from "next/image";
 import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
-import { useTranslation } from "react-i18next";
+import { isLocale } from "../../../lib/locale-path";
+import PageShell from "../../../components/PageShell";
+import initTranslations from "@/app/i18n";
+import { notFound } from "next/navigation";
 
-export default function Casestudy() {
-  const { isOpened } = useNavbarContext();
-  const { t } = useTranslation();
+export default async function Casestudy({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { t } = await initTranslations(locale, ["translation"]);
 
   return (
-    <main
-      className={`flex lg:w-[900px] min-h-min text-center justify-center flex-col mx-4 md:mx-auto my-32 ${
-        isOpened ? "mt-48" : ""
-      }`}
-    >
+    <PageShell className="mx-4 md:mx-auto my-32">
       <div className="text-center">
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-20">
           {t("casestudy.title")}
@@ -137,6 +135,6 @@ export default function Casestudy() {
           </p>
         </div>
       </div>
-    </main>
+    </PageShell>
   );
 }
